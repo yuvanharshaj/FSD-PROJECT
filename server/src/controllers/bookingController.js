@@ -16,12 +16,26 @@ const checkOperatingHours = (start, end, openTime, closeTime) => {
   const startMin = start.getHours() * 60 + start.getMinutes();
   const endMin = end.getHours() * 60 + end.getMinutes();
 
+  const sameCalendarDay =
+    start.getFullYear() === end.getFullYear() &&
+    start.getMonth() === end.getMonth() &&
+    start.getDate() === end.getDate();
+
   if (closeMin >= openMin) {
+    // Daytime lot: must start and end on the same calendar day within open..close
+    if (!sameCalendarDay) return false;
     return startMin >= openMin && endMin <= closeMin;
   } else {
-    const isStartValid = startMin >= openMin || startMin <= closeMin;
-    const isEndValid = endMin >= openMin || endMin <= closeMin;
-    return isStartValid && isEndValid;
+    // Overnight lot (e.g. 18:00 - 06:00): allowed to span at most one midnight
+    const dayDiff = Math.round(
+      (new Date(end.getFullYear(), end.getMonth(), end.getDate()) -
+        new Date(start.getFullYear(), start.getMonth(), start.getDate())) /
+        (1000 * 60 * 60 * 24)
+    );
+    if (sameCalendarDay) {
+      return (startMin >= openMin && endMin >= openMin) || (startMin <= closeMin && endMin <= closeMin);
+    }
+    return dayDiff === 1 && startMin >= openMin && endMin <= closeMin;
   }
 };
 
@@ -124,35 +138,80 @@ const createBooking = async (req, res, next) => {
       });
     }
 
-    // Rule 5: Concurrency check - Block overlapping confirmed bookings on the same slot
-    const overlapping = await Booking.findOne({
-      slot: slotId,
-      status: 'confirmed',
-      startTime: { $lt: end },
-      endTime: { $gt: start }
-    });
+    // Rule 5: Atomic distributed lock on Slot to prevent TOCTOU race conditions across concurrent requests
+    let lockAcquired = false;
+    const lockId = new Date(Date.now() + 5000);
+    for (let attempt = 0; attempt < 25; attempt++) {
+      const attemptNow = new Date();
+      const lockedSlot = await Slot.findOneAndUpdate(
+        {
+          _id: slotId,
+          status: 'available',
+          $or: [
+            { lockExpiresAt: null },
+            { lockExpiresAt: { $lte: attemptNow } },
+            { lockExpiresAt: { $exists: false } }
+          ]
+        },
+        { $set: { lockExpiresAt: lockId } },
+        { new: true }
+      );
+      if (lockedSlot) {
+        lockAcquired = true;
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 25));
+    }
 
-    if (overlapping) {
+    if (!lockAcquired) {
       return res.status(409).json({
         success: false,
         message: 'That spot was just taken, please pick another.'
       });
     }
 
-    // Rule 6: Calculate total amount = hours (rounded up) * pricePerHour
-    const totalAmount = durationHours * lot.pricePerHour;
+    let booking;
+    try {
+      // Concurrency check under atomic lock: block overlapping confirmed bookings on same slot
+      const overlapping = await Booking.findOne({
+        slot: slotId,
+        status: 'confirmed',
+        startTime: { $lt: end },
+        endTime: { $gt: start }
+      });
 
-    const booking = await Booking.create({
-      user: req.user._id,
-      lot: lot._id,
-      slot: slot._id,
-      vehicleNumber: vehicleNumber.trim().toUpperCase(),
-      startTime: start,
-      endTime: end,
-      totalAmount,
-      status: 'confirmed',
-      ticketCode: generateTicketCode()
-    });
+      if (overlapping) {
+        return res.status(409).json({
+          success: false,
+          message: 'That spot was just taken, please pick another.'
+        });
+      }
+
+      // Rule 6: Calculate total amount = hours (rounded up) * pricePerHour
+      const totalAmount = durationHours * lot.pricePerHour;
+
+      booking = await Booking.create({
+        user: req.user._id,
+        lot: lot._id,
+        slot: slot._id,
+        vehicleNumber: vehicleNumber.trim().toUpperCase(),
+        startTime: start,
+        endTime: end,
+        totalAmount,
+        status: 'confirmed',
+        ticketCode: generateTicketCode()
+      });
+    } catch (createErr) {
+      if (createErr && createErr.code === 11000) {
+        return res.status(409).json({
+          success: false,
+          message: 'That spot was just taken, please pick another.'
+        });
+      }
+      throw createErr;
+    } finally {
+      await Slot.updateOne({ _id: slotId, lockExpiresAt: lockId }, { $set: { lockExpiresAt: null } }).catch(() => {});
+    }
 
     const populatedBooking = await Booking.findById(booking._id)
       .populate('lot', 'name address city pricePerHour')
@@ -290,5 +349,8 @@ module.exports = {
   createBooking,
   getMyBookings,
   cancelBooking,
-  getAllBookings
+  getAllBookings,
+  timeStringToMinutes,
+  checkOperatingHours,
+  generateTicketCode
 };

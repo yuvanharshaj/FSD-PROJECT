@@ -32,7 +32,7 @@ const register = async (req, res, next) => {
       name,
       email,
       password,
-      role: role && ['user', 'admin'].includes(role) ? role : 'user',
+      role: 'user', // Enforce standard user role on public self-registration
       vehicleNumber: vehicleNumber || ''
     });
 

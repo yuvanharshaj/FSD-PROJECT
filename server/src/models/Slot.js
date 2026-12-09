@@ -21,6 +21,11 @@ const slotSchema = new mongoose.Schema(
       type: String,
       enum: ['available', 'maintenance'],
       default: 'available'
+    },
+    lockExpiresAt: {
+      type: Date,
+      default: null,
+      select: false
     }
   },
   {

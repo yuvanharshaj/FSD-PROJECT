@@ -54,6 +54,10 @@ const bookingSchema = new mongoose.Schema(
 
 // Indexes for conflict checking, user lookups, and fast querying
 bookingSchema.index({ slot: 1, status: 1, startTime: 1, endTime: 1 });
+bookingSchema.index(
+  { slot: 1, startTime: 1, endTime: 1 },
+  { unique: true, partialFilterExpression: { status: 'confirmed' } }
+);
 bookingSchema.index({ user: 1, createdAt: -1 });
 
 // Serverless-ready: Derive 'completed' status dynamically at serialization time when endTime has elapsed

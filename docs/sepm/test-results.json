@@ -1,0 +1,264 @@
+{
+  "executedAt": "2026-12-09T16:57:29.871Z",
+  "command": "npm test",
+  "runner": "node --test (Node.js v24 built-in test runner)",
+  "databaseMode": "mongodb-memory-server (offline seeded)",
+  "totalAutomated": 34,
+  "passed": 34,
+  "failed": 0,
+  "durationMs": 7539,
+  "byCategory": {
+    "Unit": {
+      "total": 12,
+      "passed": 12
+    },
+    "Integration": {
+      "total": 14,
+      "passed": 14
+    },
+    "System": {
+      "total": 8,
+      "passed": 8
+    }
+  },
+  "cases": [
+    {
+      "id": "IT-01",
+      "category": "Integration",
+      "title": "Health, root API endpoints and 404 unknown route handler respond properly",
+      "status": "PASS",
+      "durationMs": 1169
+    },
+    {
+      "id": "IT-02",
+      "category": "Integration",
+      "title": "Register validates inputs, blocks role escalation, and rejects duplicate email",
+      "status": "PASS",
+      "durationMs": 189
+    },
+    {
+      "id": "IT-03",
+      "category": "Integration",
+      "title": "Login issues valid JWT and /api/auth/me blocks unauthenticated or invalid tokens",
+      "status": "PASS",
+      "durationMs": 136
+    },
+    {
+      "id": "IT-04",
+      "category": "Integration",
+      "title": "Profile update and password change verify currentPassword",
+      "status": "PASS",
+      "durationMs": 325
+    },
+    {
+      "id": "IT-05",
+      "category": "Integration",
+      "title": "GET /api/lots returns enriched lots with availableSlotsCount, slotTypes, and search filter",
+      "status": "PASS",
+      "durationMs": 40
+    },
+    {
+      "id": "IT-06",
+      "category": "Integration",
+      "title": "GET /api/lots/:id/slots returns accurate free, booked, and maintenance breakdown",
+      "status": "PASS",
+      "durationMs": 23
+    },
+    {
+      "id": "IT-07",
+      "category": "Integration",
+      "title": "Admin lot CRUD succeeds for admin and rejects non-admin with 403",
+      "status": "PASS",
+      "durationMs": 91
+    },
+    {
+      "id": "IT-08",
+      "category": "Integration",
+      "title": "Toggle slot maintenance updates slot state cleanly",
+      "status": "PASS",
+      "durationMs": 59
+    },
+    {
+      "id": "IT-09",
+      "category": "Integration",
+      "title": "Booking creation rejects past start, invalid range, duration >12h, and invalid plate",
+      "status": "PASS",
+      "durationMs": 72
+    },
+    {
+      "id": "IT-10",
+      "category": "Integration",
+      "title": "Booking creation rejects midnight-crossing outside operating hours and maintenance slots",
+      "status": "PASS",
+      "durationMs": 51
+    },
+    {
+      "id": "IT-11",
+      "category": "Integration",
+      "title": "Valid booking calculates fare cleanly and emits ticketCode SPK-XXXXXX",
+      "status": "PASS",
+      "durationMs": 62
+    },
+    {
+      "id": "IT-12",
+      "category": "Integration",
+      "title": "Cancel booking enforces owner-only permission and rejects duplicate cancel",
+      "status": "PASS",
+      "durationMs": 28
+    },
+    {
+      "id": "IT-13",
+      "category": "Integration",
+      "title": "Admin stats and all-bookings endpoints work for admin and return 403 for drivers",
+      "status": "PASS",
+      "durationMs": 49
+    },
+    {
+      "id": "IT-14",
+      "category": "Integration",
+      "title": "Security middleware sets Helmet headers and sanitizes NoSQL injection operators",
+      "status": "PASS",
+      "durationMs": 9
+    },
+    {
+      "id": "ST-01",
+      "category": "System",
+      "title": "Seeded database integrity covers 4 users, 4 Bengaluru lots, 130 slots, and 15 bookings",
+      "status": "PASS",
+      "durationMs": 1500
+    },
+    {
+      "id": "ST-02",
+      "category": "System",
+      "title": "Complete driver lifecycle updates slot occupancy on book and releases on cancel",
+      "status": "PASS",
+      "durationMs": 192
+    },
+    {
+      "id": "ST-03",
+      "category": "System",
+      "title": "Concurrent Promise.all booking race awards exactly 1 reservation and rejects others with 409",
+      "status": "PASS",
+      "durationMs": 211
+    },
+    {
+      "id": "ST-04",
+      "category": "System",
+      "title": "Admin maintenance override blocks driver booking until slot is restored",
+      "status": "PASS",
+      "durationMs": 112
+    },
+    {
+      "id": "ST-05",
+      "category": "System",
+      "title": "Admin creates facility, edits hourly tariff, driver books slot, and admin cascades deletion",
+      "status": "PASS",
+      "durationMs": 97
+    },
+    {
+      "id": "ST-06",
+      "category": "System",
+      "title": "Lazy serverless completion transitions expired confirmed bookings without background cron",
+      "status": "PASS",
+      "durationMs": 36
+    },
+    {
+      "id": "ST-07",
+      "category": "System",
+      "title": "Admin stats revenueToday, totalBookings, and pagination reflect live reservations accurately",
+      "status": "PASS",
+      "durationMs": 167
+    },
+    {
+      "id": "ST-08",
+      "category": "System",
+      "title": "JSON snapshot export and restore preserves collection counts and password hashes",
+      "status": "PASS",
+      "durationMs": 182
+    },
+    {
+      "id": "UT-01",
+      "category": "Unit",
+      "title": "Name validator allows letters/punctuation and rejects digits/XSS",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "UT-02",
+      "category": "Unit",
+      "title": "Vehicle plate validator and formatter enforce Indian registration format",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "UT-03",
+      "category": "Unit",
+      "title": "Email, password rules, and password strength indicator work accurately",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "UT-04",
+      "category": "Unit",
+      "title": "Admin parking lot validator checks bounds and opening < closing time",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "UT-05",
+      "category": "Unit",
+      "title": "timeStringToMinutes parses HH:MM strings cleanly into minutes",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "UT-06",
+      "category": "Unit",
+      "title": "checkOperatingHours enforces same-day daytime limits and rejects midnight wrapping",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "UT-07",
+      "category": "Unit",
+      "title": "generateTicketCode generates SPK- prefixed uppercase alphanumeric codes",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "UT-08",
+      "category": "Unit",
+      "title": "User model toJSON strips password hash from serialized object",
+      "status": "PASS",
+      "durationMs": 4
+    },
+    {
+      "id": "UT-09",
+      "category": "Unit",
+      "title": "Booking model toJSON derives completed status lazily when endTime has elapsed",
+      "status": "PASS",
+      "durationMs": 2
+    },
+    {
+      "id": "UT-10",
+      "category": "Unit",
+      "title": "authorize middleware enforces role-based access control",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "UT-11",
+      "category": "Unit",
+      "title": "Central errorHandler maps Mongoose & JWT errors to clean HTTP responses",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "UT-12",
+      "category": "Unit",
+      "title": "Pricing calculation rounds partial hours up cleanly",
+      "status": "PASS",
+      "durationMs": 0
+    }
+  ]
+}

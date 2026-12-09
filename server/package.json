@@ -9,6 +9,8 @@
     "seed": "node src/seed.js",
     "backup": "node scripts/backup.js",
     "restore": "node scripts/restore.js",
+    "test": "node test/run-suite.mjs",
+    "test:record": "node test/run-suite.mjs --record",
     "test:smoke": "node test/smoke-test.js"
   },
   "keywords": [

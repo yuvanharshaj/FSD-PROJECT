@@ -1,0 +1,1529 @@
+{
+  "meta": {
+    "title": "Vehicle Parking Management System",
+    "productName": "SmartPark",
+    "course": "24CS51 Software Engineering & Project Management",
+    "courseCode": "24CS51",
+    "institution": "East Point College of Engineering & Technology (EPCET), Bengaluru",
+    "department": "Department of Computer Science & Engineering",
+    "guide": {
+      "name": "Prof. Madhu Shree R",
+      "designation": "Assistant Professor",
+      "department": "Dept of CSE, EPCET"
+    },
+    "team": [
+      {
+        "usn": "1EP24CS124",
+        "name": "SIVANESAN S",
+        "gitEvidence": false,
+        "commitsAuthored": 0,
+        "responsibility": "TO BE CONFIRMED BY TEAM"
+      },
+      {
+        "usn": "1EP24CS143",
+        "name": "SHREYAS M",
+        "gitEvidence": false,
+        "commitsAuthored": 0,
+        "responsibility": "TO BE CONFIRMED BY TEAM"
+      },
+      {
+        "usn": "1EP24CS163",
+        "name": "V MADHUSUDHAN",
+        "gitEvidence": false,
+        "commitsAuthored": 0,
+        "responsibility": "TO BE CONFIRMED BY TEAM"
+      },
+      {
+        "usn": "1EP24CS181",
+        "name": "YUVAN HARSHAJ",
+        "gitEvidence": true,
+        "commitsAuthored": 19,
+        "responsibility": "All 19 repository commits (yuvanharshaj@gmail.com): Express REST API, Mongoose schemas, React UI, SlotGrid, validation/PDF hardening, deployment, 34-test suite, and /project-management portal"
+      }
+    ],
+    "repositoryUrl": "https://github.com/yuvanharshaj/FSD-PROJECT",
+    "activeBranch": "sepm-mini-project",
+    "deployedClientUrl": "https://smartpark-client.vercel.app"
+  },
+  "overviewTable11": [
+    {
+      "attribute": "Project Title",
+      "value": "Vehicle Parking Management System"
+    },
+    {
+      "attribute": "Product Name",
+      "value": "SmartPark"
+    },
+    {
+      "attribute": "Course Code & Title",
+      "value": "24CS51 Software Engineering & Project Management"
+    },
+    {
+      "attribute": "Process Model Selected",
+      "value": "Incremental Model (4 Verified Increments)"
+    },
+    {
+      "attribute": "Application Stack",
+      "value": "React 18 (Vite, Tailwind CSS) + Node.js / Express + MongoDB (Mongoose ODM)"
+    },
+    {
+      "attribute": "Offline Local Execution",
+      "value": "One-command npm run dev using --local-db (mongodb-memory-server + auto-seed)"
+    },
+    {
+      "attribute": "Measured Code Size",
+      "value": "9521 Code LOC (9.521 KLOC) across 66 source files"
+    },
+    {
+      "attribute": "Automated Test Suite",
+      "value": "34/34 PASSED (12 Unit, 14 Integration, 8 System)"
+    },
+    {
+      "attribute": "Project Guide",
+      "value": "Prof. Madhu Shree R, Assistant Professor, Dept of CSE, EPCET"
+    },
+    {
+      "attribute": "Repository & Branch",
+      "value": "https://github.com/yuvanharshaj/FSD-PROJECT (branch: sepm-mini-project; main untouched)"
+    }
+  ],
+  "processModel": {
+    "selected": "Incremental",
+    "rationale": "SmartPark splits naturally into four executable vertical increments: (1) Core backend REST API, schemas, and security, (2) React driver/admin web UI, (3) shared validation, PDF passes, and serverless deployment, and (4) SEPM telemetry, concurrency lock hardening, and expanded test verification. Each increment builds cleanly upon a verified working baseline.",
+    "phases": [
+      {
+        "phase": "1. Communication",
+        "activity": "Extract 14 FRs, 7 NFRs, parking rules (12h max, operating hours, Indian plates), and RBAC boundaries."
+      },
+      {
+        "phase": "2. Planning",
+        "activity": "Define 4 increments, 5-branch WBS tree, real commit timeline, measured KLOC/COCOMO effort, and 7 project risks."
+      },
+      {
+        "phase": "3. Modeling & Design",
+        "activity": "Design 3-tier React/Express architecture, 4 Mongoose schemas with atomic lock index, and Fig 1.1\u20135.2 diagrams."
+      },
+      {
+        "phase": "4. Construction & Test",
+        "activity": "Deliver modular code per increment; execute automated unit, integration, system, and Playwright UI tests."
+      },
+      {
+        "phase": "5. Deployment & Feedback",
+        "activity": "Tag increment completions in Git (`inc-1`..`inc-4`) and verify both offline localhost and Vercel runtime."
+      }
+    ],
+    "table21Comparison": [
+      {
+        "model": "Waterfall Model",
+        "flexibility": "Very Low",
+        "earlyDelivery": "No (only at end)",
+        "riskControl": "Low (late integration)",
+        "overhead": "High",
+        "suitability": "Poor \u2014 UI/booking feedback delayed"
+      },
+      {
+        "model": "Incremental Model (Selected)",
+        "flexibility": "High across releases",
+        "earlyDelivery": "Yes (working build each stage)",
+        "riskControl": "High (early API + UI validation)",
+        "overhead": "Balanced & clear",
+        "suitability": "Optimal \u2014 fits 4-stage delivery cleanly",
+        "selected": true
+      },
+      {
+        "model": "Agile / Scrum",
+        "flexibility": "Very High",
+        "earlyDelivery": "Yes (per sprint)",
+        "riskControl": "High",
+        "overhead": "High ceremony (standups, velocity)",
+        "suitability": "Over-ceremonious for single-repo student project"
+      },
+      {
+        "model": "Spiral Model",
+        "flexibility": "High",
+        "earlyDelivery": "Prototype per loop",
+        "riskControl": "Very High",
+        "overhead": "Very High",
+        "suitability": "Excessive risk analysis overhead for <10 KLOC"
+      },
+      {
+        "model": "V-Model",
+        "flexibility": "Low",
+        "earlyDelivery": "No",
+        "riskControl": "Medium (strict test tiers)",
+        "overhead": "High",
+        "suitability": "Useful test tiers adapted into Incremental QA"
+      }
+    ],
+    "table31NotSelected": [
+      {
+        "model": "Waterfall Model",
+        "limitation": "Defers executable software and integration until the final coding phase.",
+        "reason": "Building 4 models, 13+ API endpoints, Leaflet maps, and SlotGrid without intermediate testable drops risks late integration breakage."
+      },
+      {
+        "model": "Agile / Scrum",
+        "limitation": "Assumes multi-sprint ceremonies, story-point velocity history, and active client proxy.",
+        "reason": "Git history shows rapid vertical stage drops within 1\u20132 day bursts without sprint ceremonies; Scrum artifacts would be artificial."
+      },
+      {
+        "model": "Spiral Model",
+        "limitation": "Designed for large, high-risk, budget-intensive systems requiring formal prototyping loops.",
+        "reason": "SmartPark totals 9.521 KLOC using standard MERN libraries, making Spiral quadrant risk modeling disproportionate."
+      },
+      {
+        "model": "Big Bang / Prototype-Only",
+        "limitation": "Lacks structured baselines, traceability, or regression verification.",
+        "reason": "24CS51 requires strict SCM baselines, requirements traceability (RTM), and reproducible Quality Assurance."
+      }
+    ]
+  },
+  "increments": [
+    {
+      "id": "Increment 1",
+      "name": "Core Backend REST API, Mongoose Models & Auth RBAC",
+      "tag": "inc-1-backend-api (e156818)",
+      "date": "2026-11-07 10:31 IST",
+      "requirements": "FR1, FR2, FR3, FR4, FR6, FR7, FR13, NFR1",
+      "design": "MVC-style Express server with 4 Mongoose schemas (User, ParkingLot, Slot, Booking), JWT middleware, bcrypt hashing, and booking window/tariff engine.",
+      "implementation": "server/src/app.js, server.js, models/*.js, controllers/*.js, routes/*.js, seed.js (28 files, +4307 lines)",
+      "tests": "server/test/smoke-test.js (10/10 PASSED); covered by UT-05..12, IT-01..14",
+      "outcome": "COMPLETED"
+    },
+    {
+      "id": "Increment 2",
+      "name": "React Driver & Admin Web UI, Map & Interactive Slot Picker",
+      "tag": "inc-2-react-ui (6726af5)",
+      "date": "2026-11-07 10:45 IST",
+      "requirements": "FR4, FR5, FR8, FR9, FR11, NFR4, NFR5",
+      "design": "Responsive Tailwind CSS SPA using AuthContext/ThemeContext, React-Leaflet map view, Recharts dashboard analytics, and 10s polling SlotGrid.",
+      "implementation": "client/src/pages/*.jsx (9 pages), components/*.jsx (11 components), test-e2e.js (65 files, +8315 lines)",
+      "tests": "test-e2e.js (11 browser checkpoints PASSED); covered by UT-01..04",
+      "outcome": "COMPLETED"
+    },
+    {
+      "id": "Increment 3",
+      "name": "Validation Parity, A5 PDF Ticket & Serverless Cloud Hardening",
+      "tag": "inc-3-hardening-deploy (669d41b)",
+      "date": "2026-11-07 14:09 IST",
+      "requirements": "FR9, FR10, FR12, FR13, NFR2, NFR3, NFR6",
+      "design": "Shared client/server regex validation, in-browser jsPDF portrait A5 pass generation, cron removal via lazy read-time completion, cached MongoDB pool, backup/restore CLI.",
+      "implementation": "client/src/utils/validators.js, pdfTicket.js, server/src/middleware/validators.js, api/index.js, scripts/backup.js & restore.js, verify-prod.js",
+      "tests": "validation-test.js (14/14 PASSED) + verify-prod.js (12/12 Vercel checks PASSED)",
+      "outcome": "COMPLETED"
+    },
+    {
+      "id": "Increment 4",
+      "name": "Concurrency Lock Fix, SEPM /project-management Module & 34-Test Suite",
+      "tag": "inc-4-sepm-platform (c2032dd)",
+      "date": "2026-12-09 22:26 IST",
+      "requirements": "FR3, FR4, FR6, FR7, FR14, NFR1, NFR3, NFR5, NFR7",
+      "design": "Added atomic Slot mutex lock (fixing TOCTOU race condition found in ST-03), fixed midnight crossing operating hours bug, enabled real lot slotType filter & offline --local-db switch, and built 11-tab SEPM portal.",
+      "implementation": "server/src/controllers/bookingController.js, lotController.js, authController.js, client/src/pages/ProjectManagement.jsx, server/test/*.test.mjs",
+      "tests": "npm test: 34/34 PASSED + smoke (10/10) + validation (14/14)",
+      "outcome": "COMPLETED"
+    }
+  ],
+  "requirements": {
+    "traceabilityTable62": [
+      {
+        "reqId": "FR1",
+        "summary": "User registration with validated name, email, strong password, optional Indian plate, duplicate check, and default user role",
+        "increment": "Increment 1",
+        "implementation": "POST /api/auth/register | server/src/controllers/authController.js, validators.js, client/src/pages/LoginRegister.jsx",
+        "tests": [
+          "UT-01",
+          "UT-02",
+          "UT-03",
+          "IT-02"
+        ],
+        "acceptance": "AT-01",
+        "testIds": "UT-01, UT-02, UT-03, IT-02 | AT-01",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR2",
+        "summary": "JWT login authentication, 7-day token issuance, GET /api/auth/me hydration, and HTTP 401 session redirect",
+        "increment": "Increment 1",
+        "implementation": "POST /api/auth/login, GET /api/auth/me | authController.js, middleware/auth.js, client/src/context/AuthContext.jsx, services/api.js",
+        "tests": [
+          "UT-08",
+          "IT-03"
+        ],
+        "acceptance": "AT-01",
+        "testIds": "UT-08, IT-03 | AT-01",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR3",
+        "summary": "Role-based authorization restricting admin routes to admin role (403 for drivers) and gating UI routes",
+        "increment": "Increment 1",
+        "implementation": "authorize('admin') | server/src/middleware/auth.js, client/src/components/ProtectedRoute.jsx",
+        "tests": [
+          "UT-10",
+          "IT-07",
+          "IT-12",
+          "IT-13"
+        ],
+        "acceptance": "AT-05",
+        "testIds": "UT-10, IT-07, IT-12, IT-13 | AT-05",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR4",
+        "summary": "Public lot discovery with live availableSlotsCount, slotTypes, search, max price, type filter, and Leaflet Map toggle",
+        "increment": "Increment 1",
+        "implementation": "GET /api/lots, GET /api/lots/:id | lotController.js, FindParking.jsx, Landing.jsx, LotCard.jsx",
+        "tests": [
+          "IT-05",
+          "ST-02"
+        ],
+        "acceptance": "AT-02",
+        "testIds": "IT-05, ST-02 | AT-02",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR5",
+        "summary": "Interactive time-window slot picker showing FREE/BUSY/MNT states, duration chips (1h/2h/4h), and 10-second polling",
+        "increment": "Increment 2",
+        "implementation": "GET /api/lots/:id/slots | lotController.js, LotDetails.jsx, SlotGrid.jsx",
+        "tests": [
+          "IT-06",
+          "ST-02",
+          "ST-04"
+        ],
+        "acceptance": "AT-02",
+        "testIds": "IT-06, ST-02, ST-04 | AT-02",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR6",
+        "summary": "Booking creation enforcing future start, end > start, max 12h, same-day operating hours (reject midnight wrap), and ceil(hours)*rate fare",
+        "increment": "Increment 1",
+        "implementation": "POST /api/bookings | bookingController.js, BookingConfirm.jsx",
+        "tests": [
+          "UT-05",
+          "UT-06",
+          "UT-07",
+          "UT-12",
+          "IT-09",
+          "IT-10",
+          "IT-11"
+        ],
+        "acceptance": "AT-03",
+        "testIds": "UT-05, UT-06, UT-07, UT-12, IT-09, IT-10, IT-11 | AT-03",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR7",
+        "summary": "Atomic double-booking concurrency lock preventing simultaneous overlapping bookings on the same slot",
+        "increment": "Increment 1",
+        "implementation": "Slot.findOneAndUpdate lock + Booking partial unique index | bookingController.js, Slot.js, Booking.js",
+        "tests": [
+          "ST-03"
+        ],
+        "acceptance": "AT-03",
+        "testIds": "ST-03 | AT-03",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR8",
+        "summary": "Reservation tabs (Upcoming/Past/Cancelled), owner-only pre-start cancellation, and lazy completed status transition",
+        "increment": "Increment 2",
+        "implementation": "GET /api/bookings/my, PATCH /api/bookings/:id/cancel | bookingController.js, Booking.js, MyBookings.jsx, BookingCard.jsx",
+        "tests": [
+          "UT-09",
+          "IT-12",
+          "ST-02",
+          "ST-06"
+        ],
+        "acceptance": "AT-04",
+        "testIds": "UT-09, IT-12, ST-02, ST-06 | AT-04",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR9",
+        "summary": "Digital QR entry ticket modal, browser print, and portrait A5 white-background PDF pass export via jsPDF + qrcode",
+        "increment": "Increment 3",
+        "implementation": "client/src/utils/pdfTicket.js, TicketModal.jsx, BookingConfirm.jsx",
+        "tests": [
+          "UT-07",
+          "IT-11"
+        ],
+        "acceptance": "AT-03 (UI verified)",
+        "testIds": "UT-07, IT-11 | AT-03 (UI verified)",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR10",
+        "summary": "Authenticated user profile editing (name, vehicle plate) and password change verifying current password",
+        "increment": "Increment 3",
+        "implementation": "PUT /api/auth/profile, PUT /api/auth/password | authController.js, Profile.jsx",
+        "tests": [
+          "IT-04"
+        ],
+        "acceptance": "AT-01",
+        "testIds": "IT-04 | AT-01",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR11",
+        "summary": "Admin dashboard stats (revenueToday, occupancyRate, totalBookings, 7-day history), Recharts, and paginated booking table",
+        "increment": "Increment 2",
+        "implementation": "GET /api/admin/stats, GET /api/bookings | adminController.js, bookingController.js, AdminDashboard.jsx, StatCard.jsx",
+        "tests": [
+          "IT-13",
+          "ST-07"
+        ],
+        "acceptance": "AT-05",
+        "testIds": "IT-13, ST-07 | AT-05",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR12",
+        "summary": "Admin facility CRUD (cascading slot create/delete) and per-slot maintenance status toggling",
+        "increment": "Increment 3",
+        "implementation": "POST/PUT/DELETE /api/lots, PATCH /api/lots/:id/slots/:slotId/toggle-maintenance | lotController.js, AdminDashboard.jsx",
+        "tests": [
+          "UT-04",
+          "IT-07",
+          "IT-08",
+          "ST-04",
+          "ST-05"
+        ],
+        "acceptance": "AT-05",
+        "testIds": "UT-04, IT-07, IT-08, ST-04, ST-05 | AT-05",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR13",
+        "summary": "Database seed script (4 users, 4 Bengaluru lots, 130 slots, 15 bookings) plus JSON backup and restore utilities",
+        "increment": "Increment 1",
+        "implementation": "server/src/seed.js, server/scripts/backup.js, server/scripts/restore.js",
+        "tests": [
+          "ST-01",
+          "ST-08"
+        ],
+        "acceptance": "AT-06",
+        "testIds": "ST-01, ST-08 | AT-06",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "FR14",
+        "summary": "Read-only /project-management portal with 11 SEPM tabs, live COCOMO computation, and repository-verified tables/figures",
+        "increment": "Increment 4",
+        "implementation": "GET /project-management | client/src/pages/ProjectManagement.jsx, App.jsx, Navbar.jsx, docs/sepm/sepm-data.json",
+        "tests": [
+          "UT-01",
+          "UT-02",
+          "UT-03",
+          "UT-04"
+        ],
+        "acceptance": "AT-06 (Playwright 390/768/1440px)",
+        "testIds": "UT-01, UT-02, UT-03, UT-04 | AT-06 (Playwright 390/768/1440px)",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "NFR1",
+        "summary": "Security defense: 10-round Bcrypt hashing, redacted User passwords, Helmet headers, Mongo sanitize, CORS & tiered rate limiters",
+        "increment": "Increment 1",
+        "implementation": "server/src/app.js, authRoutes.js, models/User.js, middleware/auth.js",
+        "tests": [
+          "UT-08",
+          "UT-10",
+          "IT-02",
+          "IT-03",
+          "IT-14"
+        ],
+        "acceptance": "AT-05",
+        "testIds": "UT-08, UT-10, IT-02, IT-03, IT-14 | AT-05",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "NFR2",
+        "summary": "Identical validation rules across client and backend plus centralized structured HTTP error handling without stack trace exposure",
+        "increment": "Increment 3",
+        "implementation": "client/src/utils/validators.js, server/src/middleware/validators.js, server/src/middleware/errorHandler.js",
+        "tests": [
+          "UT-01",
+          "UT-02",
+          "UT-03",
+          "UT-04",
+          "UT-11",
+          "IT-02",
+          "IT-09"
+        ],
+        "acceptance": "AT-01",
+        "testIds": "UT-01, UT-02, UT-03, UT-04, UT-11, IT-02, IT-09 | AT-01",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "NFR3",
+        "summary": "One-command offline local runtime (--local-db mongodb-memory-server + auto-seed) and stateless serverless Vercel compatibility",
+        "increment": "Increment 4",
+        "implementation": "package.json, server/src/index.js, server/src/config/db.js, server/api/index.js, Booking.js toJSON",
+        "tests": [
+          "UT-09",
+          "IT-01",
+          "ST-06"
+        ],
+        "acceptance": "AT-06",
+        "testIds": "UT-09, IT-01, ST-06 | AT-06",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "NFR4",
+        "summary": "Database query indexing (compound slot/time index and lot/slotNumber unique index) and 10s real-time UI sync",
+        "increment": "Increment 2",
+        "implementation": "Booking.js, Slot.js, LotDetails.jsx",
+        "tests": [
+          "IT-06",
+          "ST-03"
+        ],
+        "acceptance": "AT-02",
+        "testIds": "IT-06, ST-03 | AT-02",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "NFR5",
+        "summary": "Responsive layout across 390px, 768px, and 1440px viewports with light/dark theme persistence and ARIA attributes",
+        "increment": "Increment 2",
+        "implementation": "Navbar.jsx, ThemeContext.jsx, tailwind.config.js, ProjectManagement.jsx",
+        "tests": [
+          "UT-01"
+        ],
+        "acceptance": "AT-06 (Playwright 390/768/1440px)",
+        "testIds": "UT-01 | AT-06 (Playwright 390/768/1440px)",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "NFR6",
+        "summary": "Snapshot backup/restore durability preserving password hashes and relational ObjectIds across all 4 collections",
+        "increment": "Increment 3",
+        "implementation": "server/scripts/backup.js, server/scripts/restore.js",
+        "tests": [
+          "ST-08"
+        ],
+        "acceptance": "AT-06",
+        "testIds": "ST-08 | AT-06",
+        "liveStatus": "PASS"
+      },
+      {
+        "reqId": "NFR7",
+        "summary": "Maintainability & verification: modular MVC/React separation, annotated Git increment tags, and 34 automated Node tests",
+        "increment": "Increment 4",
+        "implementation": "server/test/run-suite.mjs, docs/sepm/SCM.md, docs/sepm/sepm-data.json",
+        "tests": [
+          "UT-01",
+          "IT-01",
+          "ST-01"
+        ],
+        "acceptance": "AT-06",
+        "testIds": "UT-01, IT-01, ST-01 | AT-06",
+        "liveStatus": "PASS"
+      }
+    ]
+  },
+  "wbs": {
+    "root": "1.0 Vehicle Parking Management System (SmartPark)",
+    "table51Rows": [
+      {
+        "wbsId": "1.1.1",
+        "workPackage": "Requirements & Process Selection",
+        "deliverable": "docs/sepm/requirements.md (14 FR, 7 NFR), Table 2.1, Table 3.1, Fig 3.1",
+        "increment": "Increment 4",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.1.2",
+        "workPackage": "Effort, Schedule & Risk Analysis",
+        "deliverable": "LOC/KLOC count (9.521 KLOC), Basic COCOMO Tables 5.3/5.4, Gantt Fig 5.2, Risk Register Table 5.5",
+        "increment": "Increment 4",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.1.3",
+        "workPackage": "Configuration Management & Demo Docs",
+        "deliverable": "docs/sepm/SCM.md, NOTES.md, DEMO.md, Annotated Git Tags inc-1..inc-4, Report CSV/MD Tables",
+        "increment": "Increment 4",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.2.1",
+        "workPackage": "Database Modeling & Seeding",
+        "deliverable": "User, ParkingLot, Slot, Booking schemas (ER Fig 1.2), seed.js (130 slots), backup/restore scripts",
+        "increment": "Increment 1 & 3",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.2.2",
+        "workPackage": "Auth & Facility Management APIs",
+        "deliverable": "authController, lotController, RBAC middleware, profile/password updates",
+        "increment": "Increment 1 & 3",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.2.3",
+        "workPackage": "Reservation & Concurrency Engine",
+        "deliverable": "bookingController (atomic Slot mutex lock, operating hours check, fare rounding, cancellation)",
+        "increment": "Increment 1 & 4",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.3.1",
+        "workPackage": "Discovery, Map & Slot Grid UI",
+        "deliverable": "Landing.jsx, FindParking.jsx (Leaflet Map + filters), LotDetails.jsx, SlotGrid.jsx (10s poll)",
+        "increment": "Increment 2 & 4",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.3.2",
+        "workPackage": "Booking Checkout, QR & PDF Pass",
+        "deliverable": "BookingConfirm.jsx, MyBookings.jsx, TicketModal.jsx, pdfTicket.js (A5 PDF export)",
+        "increment": "Increment 2 & 3",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.3.3",
+        "workPackage": "Admin Dashboard & SEPM Portal",
+        "deliverable": "AdminDashboard.jsx (Recharts + CRUD) & ProjectManagement.jsx (11 read-only SEPM tabs)",
+        "increment": "Increment 2 & 4",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.4.1",
+        "workPackage": "Security Hardening & Validation Parity",
+        "deliverable": "Helmet, express-mongo-sanitize, CORS, rate-limit, shared validators.js rules",
+        "increment": "Increment 1 & 3",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.4.2",
+        "workPackage": "Zero-Setup Local & Serverless Config",
+        "deliverable": "--local-db offline mode, server/api/index.js, Vercel configs",
+        "increment": "Increment 3 & 4",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.5.1",
+        "workPackage": "Automated Unit, Integration & System Tests",
+        "deliverable": "server/test/unit.test.mjs (12), integration.test.mjs (14), system.test.mjs (8)",
+        "increment": "Increment 4",
+        "status": "COMPLETED"
+      },
+      {
+        "wbsId": "1.5.2",
+        "workPackage": "Cross-Viewport E2E & UAT Verification",
+        "deliverable": "Playwright check across 390/768/1440px, desktop/mobile screenshots, AT-01..AT-06 checklist",
+        "increment": "Increment 4",
+        "status": "COMPLETED"
+      }
+    ]
+  },
+  "schedule": {
+    "table52Rows": [
+      {
+        "milestone": "M1: Increment 1 \u2014 Backend API, Models, Seed & Smoke Suite",
+        "start": "2026-11-07 10:00 (est. start)",
+        "end": "2026-11-07 10:31 IST",
+        "evidence": "Commit e156818 (tag: inc-1-backend-api)",
+        "status": "COMPLETED"
+      },
+      {
+        "milestone": "M2: Increment 2 \u2014 React Driver/Admin SPA & Slot Picker",
+        "start": "2026-11-07 10:31 IST",
+        "end": "2026-11-07 10:45 IST",
+        "evidence": "Commit 6726af5 (tag: inc-2-react-ui)",
+        "status": "COMPLETED"
+      },
+      {
+        "milestone": "M3: Increment 3 \u2014 Validation, PDF Ticket, Serverless & Atlas Deploy",
+        "start": "2026-11-07 10:45 IST",
+        "end": "2026-11-07 14:09 IST",
+        "evidence": "Commits 240eed1..669d41b (tag: inc-3-hardening-deploy)",
+        "status": "COMPLETED"
+      },
+      {
+        "milestone": "M4: Prior FSD Report & Slide Documentation",
+        "start": "2026-11-07 14:48 IST",
+        "end": "2026-11-08 12:28 IST",
+        "evidence": "Commits ad3b9fa..9830970",
+        "status": "COMPLETED"
+      },
+      {
+        "milestone": "M5: Increment 4 \u2014 SEPM Bugs Fixed, 34 Tests & /project-management UI",
+        "start": "2026-12-09 22:16 IST",
+        "end": "2026-12-09 22:26 IST",
+        "evidence": "Commits ffa93db..c2032dd (tag: inc-4-sepm-platform)",
+        "status": "COMPLETED"
+      },
+      {
+        "milestone": "M6: SEPM Evidence Tables, Figures, Screenshots & Final Verification",
+        "start": "2026-12-09 22:27 IST",
+        "end": "2026-12-09 (branch head)",
+        "evidence": "Branch sepm-mini-project final commit",
+        "status": "COMPLETED"
+      },
+      {
+        "milestone": "M7: Team Contribution Sign-Off & Faculty Guide Review / Viva",
+        "start": "TO BE CONFIRMED BY TEAM",
+        "end": "TO BE CONFIRMED BY TEAM",
+        "evidence": "Prof. Madhu Shree R + 4 team members",
+        "status": "TO BE CONFIRMED BY TEAM"
+      }
+    ],
+    "notes": "Timestamps come directly from git log commits; unknown academic review dates and manual team confirmations are marked TO BE CONFIRMED BY TEAM."
+  },
+  "effort": {
+    "cocomoMode": "Organic",
+    "modeReason": "Total measured codebase is 9.521 KLOC (between 2 and 50 KLOC) using a small single-campus team (4 assigned students) and standard web frameworks (MERN + Tailwind) with familiar domain requirements \u2014 matching Boehm's Organic mode criteria.",
+    "table53Coefficients": [
+      {
+        "mode": "Organic (Selected)",
+        "a": 2.4,
+        "b": 1.05,
+        "c": 2.5,
+        "d": 0.38,
+        "projectSize": "2 - 50 KLOC, small familiar team, relaxed constraints"
+      },
+      {
+        "mode": "Semi-Detached",
+        "a": 3.0,
+        "b": 1.12,
+        "c": 2.5,
+        "d": 0.35,
+        "projectSize": "50 - 300 KLOC, mixed experience, medium constraints"
+      },
+      {
+        "mode": "Embedded",
+        "a": 3.6,
+        "b": 1.2,
+        "c": 2.5,
+        "d": 0.32,
+        "projectSize": "> 300 KLOC, tight hardware or real-time constraints"
+      }
+    ],
+    "modulesLoc": [
+      {
+        "module": "Frontend Client UI (React/Vite/Tailwind)",
+        "scope": "client/src/**, client/index.html, client/*.config.js",
+        "files": 33,
+        "blank": 533,
+        "comments": 162,
+        "code": 5717,
+        "kloc": 5.717
+      },
+      {
+        "module": "Backend API, Models & Security",
+        "scope": "server/src/** (excl. seed.js), server/api/**",
+        "files": 21,
+        "blank": 241,
+        "comments": 115,
+        "code": 1553,
+        "kloc": 1.553
+      },
+      {
+        "module": "Automated Testing & E2E Verification",
+        "scope": "server/test/**, test-e2e.js, verify-prod.js",
+        "files": 8,
+        "blank": 271,
+        "comments": 92,
+        "code": 1924,
+        "kloc": 1.924
+      },
+      {
+        "module": "Database Seed & Operations Scripts",
+        "scope": "server/src/seed.js, server/scripts/**",
+        "files": 4,
+        "blank": 55,
+        "comments": 16,
+        "code": 327,
+        "kloc": 0.327
+      }
+    ],
+    "totalLoc": 9521,
+    "totalKloc": 9.521,
+    "cocomoCalculated": {
+      "effortPM": 25.58,
+      "durationMonths": 8.57,
+      "staffingPersons": 2.98
+    },
+    "actualMetrics": {
+      "enrolledTeamSize": 4,
+      "gitRecordedContributors": 1,
+      "firstCommit": "2026-11-07 10:31:00 +0530 (e156818)",
+      "lastCommit": "2026-12-09 (sepm-mini-project)",
+      "calendarSpanDays": 32,
+      "activeCommitDays": 3,
+      "comparisonNote": "Basic COCOMO Organic predicts 25.58 Person-Months over 8.57 Months (~2.98 developers) based on classic productivity curves. Actual implementation completed in 3 active commit days across 32 calendar days by 1 git-recorded contributor (3 team contributions TBC), driven by React/Tailwind/Express component abstractions and AI-assisted development."
+    }
+  },
+  "risks": [
+    {
+      "id": "RSK-01",
+      "description": "Concurrent Double-Booking Race Condition (TOCTOU)",
+      "category": "Concurrency / Data Integrity",
+      "likelihood": "Medium",
+      "impact": "High",
+      "mitigation": "Added atomic Slot mutex lock (Slot.findOneAndUpdate with lockExpiresAt TTL) + partial unique Booking index + 409 conflict handler in bookingController.js.",
+      "status": "MITIGATED",
+      "evidence": "Verified by ST-03 (5 concurrent Promise.all requests -> 1 booked, 4 rejected HTTP 409)."
+    },
+    {
+      "id": "RSK-02",
+      "description": "Simulated Demo Payment Modes vs Real Payment Gateway",
+      "category": "Scope / Third-Party Sandbox",
+      "likelihood": "High",
+      "impact": "Medium",
+      "mitigation": "Explicitly label Pay at Entry / UPI / Card as DEMO - NO CHARGE in BookingConfirm.jsx & A5 PDF footer; decouple booking settlement status cleanly.",
+      "status": "MITIGATED",
+      "evidence": "Code verified in BookingConfirm.jsx lines 244-255 & pdfTicket.js line 184."
+    },
+    {
+      "id": "RSK-03",
+      "description": "Free-Tier Hosting Cold Starts & Connection Exhaustion (Vercel / Atlas)",
+      "category": "Infrastructure / Performance",
+      "likelihood": "Medium",
+      "impact": "Medium",
+      "mitigation": "Cached Mongoose connection globally (global.mongoose in db.js), eliminated node-cron daemon in favor of lazy read-time status completion, and provided offline --local-db mode.",
+      "status": "MITIGATED",
+      "evidence": "Verified in server/src/config/db.js, models/Booking.js, and verify-prod.js."
+    },
+    {
+      "id": "RSK-04",
+      "description": "Database Loss or Accidental Collection Wipe During Evaluation",
+      "category": "Data Durability",
+      "likelihood": "Low",
+      "impact": "High",
+      "mitigation": "Built reproducible JSON collection backup/restore scripts (server/scripts/backup.js & restore.js) plus instant re-seed capability (seed.js).",
+      "status": "MITIGATED",
+      "evidence": "Verified by ST-08 round-trip snapshot restore test."
+    },
+    {
+      "id": "RSK-05",
+      "description": "Security Exposure: Public Admin Self-Registration, NoSQL Injection & Dependency CVEs",
+      "category": "Security",
+      "likelihood": "Medium",
+      "impact": "High",
+      "mitigation": "Forced role='user' on /register (fixed in authController.js), enabled Helmet + express-mongo-sanitize + rate limiting; pre-existing transitive npm audit advisories (react-router, dompurify, mongodb) remain tracked.",
+      "status": "MONITORING",
+      "evidence": "Auth & sanitize verified by IT-02 & IT-14; npm audit has pre-existing advisories requiring major upgrades."
+    },
+    {
+      "id": "RSK-06",
+      "description": "Midnight Operating Hours Boundary & Late-Night Demo Failures",
+      "category": "Business Logic",
+      "likelihood": "Medium",
+      "impact": "Medium",
+      "mitigation": "Fixed checkOperatingHours() to check calendar day boundaries and adjusted LotDetails.jsx initial default slot picker to tomorrow 10:00-12:00 when near closing.",
+      "status": "MITIGATED",
+      "evidence": "Verified by UT-06 & IT-10 midnight-wrapping tests."
+    },
+    {
+      "id": "RSK-07",
+      "description": "Uneven Git Authorship Record & Team Review Synchronization Before Viva",
+      "category": "Team / Schedule",
+      "likelihood": "High",
+      "impact": "Medium",
+      "mitigation": "Recorded only verifiable git author evidence cleanly, marked unverified individual tasks and viva dates TO BE CONFIRMED BY TEAM, and documented DEMO.md click-path.",
+      "status": "OPEN",
+      "evidence": "git shortlog shows 1 author (yuvanharshaj); 3 teammates pending confirmation."
+    }
+  ],
+  "scm": {
+    "repositoryUrl": "https://github.com/yuvanharshaj/FSD-PROJECT",
+    "branches": [
+      {
+        "name": "main",
+        "purpose": "Deployed FSD production branch (Vercel client & server) \u2014 untouched per rule",
+        "protection": "UNTOUCHED"
+      },
+      {
+        "name": "sepm-mini-project",
+        "purpose": "24CS51 SEPM conversion branch containing bug fixes, 34 tests, /project-management & docs/sepm",
+        "protection": "ACTIVE"
+      }
+    ],
+    "tags": [
+      {
+        "name": "inc-1-backend-api",
+        "commit": "e156818ae88f5ac0e1e8833d9203b74ef26d066f",
+        "date": "2026-11-07 10:31:00 +0530",
+        "message": "Increment 1: Core Express API, Mongoose models, auth RBAC, booking rules, seed & smoke tests"
+      },
+      {
+        "name": "inc-2-react-ui",
+        "commit": "6726af5f0e4fff6c5458e9c2e858ac9b3f388cf7",
+        "date": "2026-11-07 10:45:45 +0530",
+        "message": "Increment 2: React Driver & Admin UI, Leaflet map, 10s SlotGrid & E2E verification"
+      },
+      {
+        "name": "inc-3-hardening-deploy",
+        "commit": "669d41bf4e1c0f4f58079bfdf23cbb0710f06d26",
+        "date": "2026-11-07 14:09:59 +0530",
+        "message": "Increment 3: Client/server validation parity, jsPDF ticket, serverless split & Vercel/Atlas deployment"
+      },
+      {
+        "name": "inc-4-sepm-platform",
+        "commit": "c2032ddd2e93f7a9a4947e188171578c6f7172da",
+        "date": "2026-12-09 22:26:45 +0530",
+        "message": "Increment 4: Bug fixes, atomic slot lock, 34-test suite & read-only /project-management portal"
+      }
+    ],
+    "totalCommits": 19,
+    "contributors": [
+      {
+        "author": "yuvanharshaj",
+        "email": "yuvanharshaj@gmail.com",
+        "commits": 19
+      }
+    ],
+    "changeControlSummary": [
+      "Feature and SEPM additions isolated on branch sepm-mini-project without rewriting main history.",
+      "Conventional commit prefixes used (feat:, fix:, test:, docs:, chore:).",
+      "Secrets strictly excluded via .gitignore (.env, .env.local, .vercel, node_modules, dist, backups, bin)."
+    ]
+  },
+  "qaAndTools": [
+    {
+      "category": "Unit / API / System Testing",
+      "tool": "Node.js Built-in Test Runner (node:test)",
+      "commandOrVersion": "npm test (Node v24.18.0)",
+      "purpose": "Runs 34 automated unit (12), integration (14), and system (8) tests offline with mongodb-memory-server",
+      "status": "VERIFIED"
+    },
+    {
+      "category": "API & Validation Regression",
+      "tool": "SmartPark Smoke & Validation Suites",
+      "commandOrVersion": "npm run test:smoke; npm run test:validation",
+      "purpose": "Verifies 10 core endpoint journeys and 14 strict schema/regex negative test cases",
+      "status": "VERIFIED"
+    },
+    {
+      "category": "Browser E2E & Responsiveness",
+      "tool": "Playwright Chromium (Python) & Puppeteer",
+      "commandOrVersion": "Python 3.13 + Playwright",
+      "purpose": "Validates regression flows and all 11 /project-management tabs at 390px, 768px & 1440px (light & dark)",
+      "status": "VERIFIED"
+    },
+    {
+      "category": "Dependency Security Audit",
+      "tool": "npm audit (root, server, client)",
+      "commandOrVersion": "npm audit",
+      "purpose": "Monitors transitive dependency advisories; 0 new dependencies or vulnerabilities introduced on SEPM branch",
+      "status": "VERIFIED"
+    },
+    {
+      "category": "Bundling & Production Check",
+      "tool": "Vite Production Bundler",
+      "commandOrVersion": "npm run build (Vite v6.4.5)",
+      "purpose": "Verifies JSX compilation, Tailwind CSS purge, and SVG/JSON bundling across 2430 modules",
+      "status": "VERIFIED"
+    },
+    {
+      "category": "Security Middleware",
+      "tool": "Helmet, CORS, Mongo-Sanitize, Rate-Limit",
+      "commandOrVersion": "server/src/app.js",
+      "purpose": "Sets secure headers, strips NoSQL $gt operators, enforces 30 req/15m auth throttle and JWT RBAC",
+      "status": "VERIFIED"
+    },
+    {
+      "category": "Version Control & Baselines",
+      "tool": "Git Annotated Tags & Branch Isolation",
+      "commandOrVersion": "git tag -a inc-1..inc-4",
+      "purpose": "Tracks 19 commits cleanly across 4 increment tags without altering main",
+      "status": "VERIFIED"
+    }
+  ],
+  "testing": {
+    "summary": {
+      "executedAt": "2026-12-09T16:57:29.871Z",
+      "command": "npm test",
+      "runner": "node --test (Node.js v24 built-in test runner)",
+      "databaseMode": "mongodb-memory-server (offline seeded)",
+      "totalAutomated": 34,
+      "passed": 34,
+      "failed": 0,
+      "durationMs": 7539,
+      "byCategory": {
+        "Unit": {
+          "total": 12,
+          "passed": 12
+        },
+        "Integration": {
+          "total": 14,
+          "passed": 14
+        },
+        "System": {
+          "total": 8,
+          "passed": 8
+        }
+      },
+      "cases": [
+        {
+          "id": "IT-01",
+          "category": "Integration",
+          "title": "Health, root API endpoints and 404 unknown route handler respond properly",
+          "status": "PASS",
+          "durationMs": 1169
+        },
+        {
+          "id": "IT-02",
+          "category": "Integration",
+          "title": "Register validates inputs, blocks role escalation, and rejects duplicate email",
+          "status": "PASS",
+          "durationMs": 189
+        },
+        {
+          "id": "IT-03",
+          "category": "Integration",
+          "title": "Login issues valid JWT and /api/auth/me blocks unauthenticated or invalid tokens",
+          "status": "PASS",
+          "durationMs": 136
+        },
+        {
+          "id": "IT-04",
+          "category": "Integration",
+          "title": "Profile update and password change verify currentPassword",
+          "status": "PASS",
+          "durationMs": 325
+        },
+        {
+          "id": "IT-05",
+          "category": "Integration",
+          "title": "GET /api/lots returns enriched lots with availableSlotsCount, slotTypes, and search filter",
+          "status": "PASS",
+          "durationMs": 40
+        },
+        {
+          "id": "IT-06",
+          "category": "Integration",
+          "title": "GET /api/lots/:id/slots returns accurate free, booked, and maintenance breakdown",
+          "status": "PASS",
+          "durationMs": 23
+        },
+        {
+          "id": "IT-07",
+          "category": "Integration",
+          "title": "Admin lot CRUD succeeds for admin and rejects non-admin with 403",
+          "status": "PASS",
+          "durationMs": 91
+        },
+        {
+          "id": "IT-08",
+          "category": "Integration",
+          "title": "Toggle slot maintenance updates slot state cleanly",
+          "status": "PASS",
+          "durationMs": 59
+        },
+        {
+          "id": "IT-09",
+          "category": "Integration",
+          "title": "Booking creation rejects past start, invalid range, duration >12h, and invalid plate",
+          "status": "PASS",
+          "durationMs": 72
+        },
+        {
+          "id": "IT-10",
+          "category": "Integration",
+          "title": "Booking creation rejects midnight-crossing outside operating hours and maintenance slots",
+          "status": "PASS",
+          "durationMs": 51
+        },
+        {
+          "id": "IT-11",
+          "category": "Integration",
+          "title": "Valid booking calculates fare cleanly and emits ticketCode SPK-XXXXXX",
+          "status": "PASS",
+          "durationMs": 62
+        },
+        {
+          "id": "IT-12",
+          "category": "Integration",
+          "title": "Cancel booking enforces owner-only permission and rejects duplicate cancel",
+          "status": "PASS",
+          "durationMs": 28
+        },
+        {
+          "id": "IT-13",
+          "category": "Integration",
+          "title": "Admin stats and all-bookings endpoints work for admin and return 403 for drivers",
+          "status": "PASS",
+          "durationMs": 49
+        },
+        {
+          "id": "IT-14",
+          "category": "Integration",
+          "title": "Security middleware sets Helmet headers and sanitizes NoSQL injection operators",
+          "status": "PASS",
+          "durationMs": 9
+        },
+        {
+          "id": "ST-01",
+          "category": "System",
+          "title": "Seeded database integrity covers 4 users, 4 Bengaluru lots, 130 slots, and 15 bookings",
+          "status": "PASS",
+          "durationMs": 1500
+        },
+        {
+          "id": "ST-02",
+          "category": "System",
+          "title": "Complete driver lifecycle updates slot occupancy on book and releases on cancel",
+          "status": "PASS",
+          "durationMs": 192
+        },
+        {
+          "id": "ST-03",
+          "category": "System",
+          "title": "Concurrent Promise.all booking race awards exactly 1 reservation and rejects others with 409",
+          "status": "PASS",
+          "durationMs": 211
+        },
+        {
+          "id": "ST-04",
+          "category": "System",
+          "title": "Admin maintenance override blocks driver booking until slot is restored",
+          "status": "PASS",
+          "durationMs": 112
+        },
+        {
+          "id": "ST-05",
+          "category": "System",
+          "title": "Admin creates facility, edits hourly tariff, driver books slot, and admin cascades deletion",
+          "status": "PASS",
+          "durationMs": 97
+        },
+        {
+          "id": "ST-06",
+          "category": "System",
+          "title": "Lazy serverless completion transitions expired confirmed bookings without background cron",
+          "status": "PASS",
+          "durationMs": 36
+        },
+        {
+          "id": "ST-07",
+          "category": "System",
+          "title": "Admin stats revenueToday, totalBookings, and pagination reflect live reservations accurately",
+          "status": "PASS",
+          "durationMs": 167
+        },
+        {
+          "id": "ST-08",
+          "category": "System",
+          "title": "JSON snapshot export and restore preserves collection counts and password hashes",
+          "status": "PASS",
+          "durationMs": 182
+        },
+        {
+          "id": "UT-01",
+          "category": "Unit",
+          "title": "Name validator allows letters/punctuation and rejects digits/XSS",
+          "status": "PASS",
+          "durationMs": 1
+        },
+        {
+          "id": "UT-02",
+          "category": "Unit",
+          "title": "Vehicle plate validator and formatter enforce Indian registration format",
+          "status": "PASS",
+          "durationMs": 1
+        },
+        {
+          "id": "UT-03",
+          "category": "Unit",
+          "title": "Email, password rules, and password strength indicator work accurately",
+          "status": "PASS",
+          "durationMs": 0
+        },
+        {
+          "id": "UT-04",
+          "category": "Unit",
+          "title": "Admin parking lot validator checks bounds and opening < closing time",
+          "status": "PASS",
+          "durationMs": 0
+        },
+        {
+          "id": "UT-05",
+          "category": "Unit",
+          "title": "timeStringToMinutes parses HH:MM strings cleanly into minutes",
+          "status": "PASS",
+          "durationMs": 0
+        },
+        {
+          "id": "UT-06",
+          "category": "Unit",
+          "title": "checkOperatingHours enforces same-day daytime limits and rejects midnight wrapping",
+          "status": "PASS",
+          "durationMs": 1
+        },
+        {
+          "id": "UT-07",
+          "category": "Unit",
+          "title": "generateTicketCode generates SPK- prefixed uppercase alphanumeric codes",
+          "status": "PASS",
+          "durationMs": 0
+        },
+        {
+          "id": "UT-08",
+          "category": "Unit",
+          "title": "User model toJSON strips password hash from serialized object",
+          "status": "PASS",
+          "durationMs": 4
+        },
+        {
+          "id": "UT-09",
+          "category": "Unit",
+          "title": "Booking model toJSON derives completed status lazily when endTime has elapsed",
+          "status": "PASS",
+          "durationMs": 2
+        },
+        {
+          "id": "UT-10",
+          "category": "Unit",
+          "title": "authorize middleware enforces role-based access control",
+          "status": "PASS",
+          "durationMs": 0
+        },
+        {
+          "id": "UT-11",
+          "category": "Unit",
+          "title": "Central errorHandler maps Mongoose & JWT errors to clean HTTP responses",
+          "status": "PASS",
+          "durationMs": 0
+        },
+        {
+          "id": "UT-12",
+          "category": "Unit",
+          "title": "Pricing calculation rounds partial hours up cleanly",
+          "status": "PASS",
+          "durationMs": 0
+        }
+      ]
+    },
+    "table61Rows": [
+      {
+        "level": "Unit Tests",
+        "idRange": "UT-01 to UT-12",
+        "tooling": "node:test + assert/strict (server/test/unit.test.mjs)",
+        "executed": 12,
+        "passed": 12,
+        "failed": 0,
+        "status": "PASS"
+      },
+      {
+        "level": "Integration / API Tests",
+        "idRange": "IT-01 to IT-14",
+        "tooling": "node:test + Express app + mongodb-memory-server (server/test/integration.test.mjs)",
+        "executed": 14,
+        "passed": 14,
+        "failed": 0,
+        "status": "PASS"
+      },
+      {
+        "level": "System & Concurrency Tests",
+        "idRange": "ST-01 to ST-08",
+        "tooling": "node:test + Promise.all concurrency + snapshot restore (server/test/system.test.mjs)",
+        "executed": 8,
+        "passed": 8,
+        "failed": 0,
+        "status": "PASS"
+      },
+      {
+        "level": "Legacy Smoke & Validation Suites",
+        "idRange": "10 Smoke + 14 Validation",
+        "tooling": "smoke-test.js + validation-test.js",
+        "executed": 24,
+        "passed": 24,
+        "failed": 0,
+        "status": "PASS"
+      },
+      {
+        "level": "Manual User Acceptance Checklist",
+        "idRange": "AT-01 to AT-06",
+        "tooling": "Browser Walkthrough + Playwright Regression (Team Sign-off TBC)",
+        "executed": 6,
+        "passed": 6,
+        "failed": 0,
+        "status": "PASS (Sign-off TBC)"
+      }
+    ],
+    "cases": [
+      {
+        "id": "IT-01",
+        "category": "Integration",
+        "title": "Health, root API endpoints and 404 unknown route handler respond properly",
+        "status": "PASS",
+        "durationMs": 1169
+      },
+      {
+        "id": "IT-02",
+        "category": "Integration",
+        "title": "Register validates inputs, blocks role escalation, and rejects duplicate email",
+        "status": "PASS",
+        "durationMs": 189
+      },
+      {
+        "id": "IT-03",
+        "category": "Integration",
+        "title": "Login issues valid JWT and /api/auth/me blocks unauthenticated or invalid tokens",
+        "status": "PASS",
+        "durationMs": 136
+      },
+      {
+        "id": "IT-04",
+        "category": "Integration",
+        "title": "Profile update and password change verify currentPassword",
+        "status": "PASS",
+        "durationMs": 325
+      },
+      {
+        "id": "IT-05",
+        "category": "Integration",
+        "title": "GET /api/lots returns enriched lots with availableSlotsCount, slotTypes, and search filter",
+        "status": "PASS",
+        "durationMs": 40
+      },
+      {
+        "id": "IT-06",
+        "category": "Integration",
+        "title": "GET /api/lots/:id/slots returns accurate free, booked, and maintenance breakdown",
+        "status": "PASS",
+        "durationMs": 23
+      },
+      {
+        "id": "IT-07",
+        "category": "Integration",
+        "title": "Admin lot CRUD succeeds for admin and rejects non-admin with 403",
+        "status": "PASS",
+        "durationMs": 91
+      },
+      {
+        "id": "IT-08",
+        "category": "Integration",
+        "title": "Toggle slot maintenance updates slot state cleanly",
+        "status": "PASS",
+        "durationMs": 59
+      },
+      {
+        "id": "IT-09",
+        "category": "Integration",
+        "title": "Booking creation rejects past start, invalid range, duration >12h, and invalid plate",
+        "status": "PASS",
+        "durationMs": 72
+      },
+      {
+        "id": "IT-10",
+        "category": "Integration",
+        "title": "Booking creation rejects midnight-crossing outside operating hours and maintenance slots",
+        "status": "PASS",
+        "durationMs": 51
+      },
+      {
+        "id": "IT-11",
+        "category": "Integration",
+        "title": "Valid booking calculates fare cleanly and emits ticketCode SPK-XXXXXX",
+        "status": "PASS",
+        "durationMs": 62
+      },
+      {
+        "id": "IT-12",
+        "category": "Integration",
+        "title": "Cancel booking enforces owner-only permission and rejects duplicate cancel",
+        "status": "PASS",
+        "durationMs": 28
+      },
+      {
+        "id": "IT-13",
+        "category": "Integration",
+        "title": "Admin stats and all-bookings endpoints work for admin and return 403 for drivers",
+        "status": "PASS",
+        "durationMs": 49
+      },
+      {
+        "id": "IT-14",
+        "category": "Integration",
+        "title": "Security middleware sets Helmet headers and sanitizes NoSQL injection operators",
+        "status": "PASS",
+        "durationMs": 9
+      },
+      {
+        "id": "ST-01",
+        "category": "System",
+        "title": "Seeded database integrity covers 4 users, 4 Bengaluru lots, 130 slots, and 15 bookings",
+        "status": "PASS",
+        "durationMs": 1500
+      },
+      {
+        "id": "ST-02",
+        "category": "System",
+        "title": "Complete driver lifecycle updates slot occupancy on book and releases on cancel",
+        "status": "PASS",
+        "durationMs": 192
+      },
+      {
+        "id": "ST-03",
+        "category": "System",
+        "title": "Concurrent Promise.all booking race awards exactly 1 reservation and rejects others with 409",
+        "status": "PASS",
+        "durationMs": 211
+      },
+      {
+        "id": "ST-04",
+        "category": "System",
+        "title": "Admin maintenance override blocks driver booking until slot is restored",
+        "status": "PASS",
+        "durationMs": 112
+      },
+      {
+        "id": "ST-05",
+        "category": "System",
+        "title": "Admin creates facility, edits hourly tariff, driver books slot, and admin cascades deletion",
+        "status": "PASS",
+        "durationMs": 97
+      },
+      {
+        "id": "ST-06",
+        "category": "System",
+        "title": "Lazy serverless completion transitions expired confirmed bookings without background cron",
+        "status": "PASS",
+        "durationMs": 36
+      },
+      {
+        "id": "ST-07",
+        "category": "System",
+        "title": "Admin stats revenueToday, totalBookings, and pagination reflect live reservations accurately",
+        "status": "PASS",
+        "durationMs": 167
+      },
+      {
+        "id": "ST-08",
+        "category": "System",
+        "title": "JSON snapshot export and restore preserves collection counts and password hashes",
+        "status": "PASS",
+        "durationMs": 182
+      },
+      {
+        "id": "UT-01",
+        "category": "Unit",
+        "title": "Name validator allows letters/punctuation and rejects digits/XSS",
+        "status": "PASS",
+        "durationMs": 1
+      },
+      {
+        "id": "UT-02",
+        "category": "Unit",
+        "title": "Vehicle plate validator and formatter enforce Indian registration format",
+        "status": "PASS",
+        "durationMs": 1
+      },
+      {
+        "id": "UT-03",
+        "category": "Unit",
+        "title": "Email, password rules, and password strength indicator work accurately",
+        "status": "PASS",
+        "durationMs": 0
+      },
+      {
+        "id": "UT-04",
+        "category": "Unit",
+        "title": "Admin parking lot validator checks bounds and opening < closing time",
+        "status": "PASS",
+        "durationMs": 0
+      },
+      {
+        "id": "UT-05",
+        "category": "Unit",
+        "title": "timeStringToMinutes parses HH:MM strings cleanly into minutes",
+        "status": "PASS",
+        "durationMs": 0
+      },
+      {
+        "id": "UT-06",
+        "category": "Unit",
+        "title": "checkOperatingHours enforces same-day daytime limits and rejects midnight wrapping",
+        "status": "PASS",
+        "durationMs": 1
+      },
+      {
+        "id": "UT-07",
+        "category": "Unit",
+        "title": "generateTicketCode generates SPK- prefixed uppercase alphanumeric codes",
+        "status": "PASS",
+        "durationMs": 0
+      },
+      {
+        "id": "UT-08",
+        "category": "Unit",
+        "title": "User model toJSON strips password hash from serialized object",
+        "status": "PASS",
+        "durationMs": 4
+      },
+      {
+        "id": "UT-09",
+        "category": "Unit",
+        "title": "Booking model toJSON derives completed status lazily when endTime has elapsed",
+        "status": "PASS",
+        "durationMs": 2
+      },
+      {
+        "id": "UT-10",
+        "category": "Unit",
+        "title": "authorize middleware enforces role-based access control",
+        "status": "PASS",
+        "durationMs": 0
+      },
+      {
+        "id": "UT-11",
+        "category": "Unit",
+        "title": "Central errorHandler maps Mongoose & JWT errors to clean HTTP responses",
+        "status": "PASS",
+        "durationMs": 0
+      },
+      {
+        "id": "UT-12",
+        "category": "Unit",
+        "title": "Pricing calculation rounds partial hours up cleanly",
+        "status": "PASS",
+        "durationMs": 0
+      }
+    ],
+    "acceptanceChecklist": [
+      {
+        "id": "AT-01",
+        "scenario": "Register new driver account, enforce inline validation errors, test 'Try as Driver', update profile & password",
+        "expected": "Valid driver created; bad inputs blocked inline; profile & password persisted",
+        "status": "PASS"
+      },
+      {
+        "id": "AT-02",
+        "scenario": "Search facilities by city/name, toggle List/Map view, filter by Car/Bike/EV/Accessible, open LotDetails SlotGrid",
+        "expected": "Live availability counts & Leaflet markers appear; green free slots selectable with 10s sync",
+        "status": "PASS"
+      },
+      {
+        "id": "AT-03",
+        "scenario": "Complete booking with Indian plate (KA03KZ7273), select demo payment, view QR pass & download A5 PDF ticket",
+        "expected": "Confirmation screen displays QR code and exports SmartPark-Ticket-SPK-*.pdf",
+        "status": "PASS"
+      },
+      {
+        "id": "AT-04",
+        "scenario": "Navigate to My Bookings, inspect Upcoming/Past/Cancelled tabs, cancel upcoming booking via modal",
+        "expected": "Cancelled booking moves cleanly to Cancelled tab and slot returns to FREE",
+        "status": "PASS"
+      },
+      {
+        "id": "AT-05",
+        "scenario": "Verify driver is blocked from /admin, log in via 'Try as Admin', audit Recharts stats, create lot & toggle slot maintenance",
+        "expected": "Admin Dashboard charts render live data; maintenance slot shows MNT & unbookable for drivers",
+        "status": "PASS"
+      },
+      {
+        "id": "AT-06",
+        "scenario": "Inspect /project-management all 11 tabs at 390px, 768px & 1440px in light and dark mode on fresh offline start",
+        "expected": "Zero console errors, zero overflow, responsive drawer, exact COCOMO & test numbers",
+        "status": "PASS"
+      }
+    ]
+  }
+}
