@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+    .subtitle { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #64748b; }
+    .h1 { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .h2 { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #334155; }
+    .txt { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+    .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 10px; fill: #334155; }
+    .badge { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 700; }
+    .box { rx: 10; ry: 10; stroke-width: 1.5; filter: url(#shadow); }
+    .edge { stroke: #475569; stroke-width: 1.6; fill: none; }
+    .edge-indigo { stroke: #4f46e5; stroke-width: 1.8; fill: none; }
+    .dashed { stroke-dasharray: 5,4; }
+  </style>
+
+  <rect class="bg" width="960" height="470" rx="12"/>
+  <text x="32" y="38" class="title">Fig 5.2: SmartPark Project Schedule &amp; Gantt Chart</text>
+  <text x="32" y="56" class="subtitle">Real Execution Dates from Git Commits (2026-11-07 to 2026-12-09) | Academic Review Marked TBC</text>
+
+  <!-- Table Header -->
+  <rect x="32" y="76" width="896" height="36" rx="6" fill="#0f172a"/>
+  <text x="48" y="99" class="h2" style="fill:#ffffff">Task / Increment Milestone</text>
+  <text x="355" y="99" text-anchor="middle" class="h2" style="fill:#ffffff">2026-11-07 AM</text>
+  <text x="475" y="99" text-anchor="middle" class="h2" style="fill:#ffffff">2026-11-07 PM</text>
+  <text x="595" y="99" text-anchor="middle" class="h2" style="fill:#ffffff">2026-11-08</text>
+  <text x="715" y="99" text-anchor="middle" class="h2" style="fill:#ffffff">2026-12-09</text>
+  <text x="845" y="99" text-anchor="middle" class="h2" style="fill:#fbbf24">Review (TBC)</text>
+
+  <!-- Vertical grid lines -->
+  <line x1="295" y1="112" x2="295" y2="415" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="415" y1="112" x2="415" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="535" y1="112" x2="535" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="655" y1="112" x2="655" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="775" y1="112" x2="775" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Rows -->
+  <!-- Row 1: Inc 1 -->
+  <rect x="32" y="114" width="896" height="44" fill="#f8fafc"/>
+  <text x="48" y="135" class="h2">Inc 1: Backend API, Auth &amp; Schemas</text>
+  <text x="48" y="150" class="mono">Commit e156818 (10:31 IST)</text>
+  <rect x="305" y="124" width="102" height="24" rx="6" fill="#4f46e5"/>
+  <text x="356" y="140" text-anchor="middle" class="badge" fill="#ffffff">DONE (100%)</text>
+
+  <!-- Row 2: Inc 2 -->
+  <rect x="32" y="158" width="896" height="44" fill="#ffffff"/>
+  <text x="48" y="179" class="h2">Inc 2: React UI, SlotGrid, Map &amp; Admin</text>
+  <text x="48" y="194" class="mono">Commit 6726af5 (10:45 IST)</text>
+  <rect x="315" y="168" width="100" height="24" rx="6" fill="#10b981"/>
+  <text x="365" y="184" text-anchor="middle" class="badge" fill="#ffffff">DONE (100%)</text>
+
+  <!-- Row 3: Inc 3 -->
+  <rect x="32" y="202" width="896" height="44" fill="#f8fafc"/>
+  <text x="48" y="223" class="h2">Inc 3: Validation, PDF &amp; Cloud Hardening</text>
+  <text x="48" y="238" class="mono">Commits 240eed1..669d41b (11:03-14:09)</text>
+  <rect x="330" y="212" width="195" height="24" rx="6" fill="#d97706"/>
+  <text x="427" y="228" text-anchor="middle" class="badge" fill="#ffffff">DONE (100%)</text>
+
+  <!-- Row 4: FSD Case Study Docs -->
+  <rect x="32" y="246" width="896" height="44" fill="#ffffff"/>
+  <text x="48" y="267" class="h2">FSD Report &amp; Slide Deck Sync</text>
+  <text x="48" y="282" class="mono">Commits ad3b9fa..9830970</text>
+  <rect x="435" y="256" width="210" height="24" rx="6" fill="#64748b"/>
+  <text x="540" y="272" text-anchor="middle" class="badge" fill="#ffffff">DONE (100%)</text>
+
+  <!-- Row 5: Inc 4 Fixes & Tests -->
+  <rect x="32" y="290" width="896" height="44" fill="#f8fafc"/>
+  <text x="48" y="311" class="h2">Inc 4: Bug Fixes &amp; 34-Test Automated Suite</text>
+  <text x="48" y="326" class="mono">Commits ffa93db..8836451 (2026-12-09)</text>
+  <rect x="665" y="300" width="102" height="24" rx="6" fill="#db2777"/>
+  <text x="716" y="316" text-anchor="middle" class="badge" fill="#ffffff">DONE (34/34)</text>
+
+  <!-- Row 6: Inc 4 PM Module & Evidence -->
+  <rect x="32" y="334" width="896" height="44" fill="#ffffff"/>
+  <text x="48" y="355" class="h2">Inc 4: /project-management UI &amp; Evidence</text>
+  <text x="48" y="370" class="mono">Branch: sepm-mini-project (2026-12-09)</text>
+  <rect x="665" y="344" width="102" height="24" rx="6" fill="#4f46e5"/>
+  <text x="716" y="360" text-anchor="middle" class="badge" fill="#ffffff">DONE (100%)</text>
+
+  <!-- Row 7: TBC Review & Viva -->
+  <rect x="32" y="378" width="896" height="44" fill="#fffbeb"/>
+  <text x="48" y="399" class="h2">24CS51 Team Verification &amp; Guide Review</text>
+  <text x="48" y="414" class="mono">Team Sign-off, Manual AT &amp; Final Viva</text>
+  <rect x="785" y="388" width="132" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-dasharray="4,3"/>
+  <text x="851" y="404" text-anchor="middle" class="badge" fill="#92400e">TO BE CONFIRMED</text>
+
+  <text x="32" y="448" class="subtitle">Note: Active coding commits occurred on 2026-11-07, 2026-11-08, and 2026-12-09 (zero fabricated dates). Formal evaluation milestones marked TBC.</text>
+</svg>

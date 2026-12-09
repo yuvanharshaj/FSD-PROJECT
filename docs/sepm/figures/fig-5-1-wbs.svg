@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+    .subtitle { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #64748b; }
+    .h1 { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .h2 { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #334155; }
+    .txt { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+    .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 10px; fill: #334155; }
+    .badge { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 700; }
+    .box { rx: 10; ry: 10; stroke-width: 1.5; filter: url(#shadow); }
+    .edge { stroke: #475569; stroke-width: 1.6; fill: none; }
+    .edge-indigo { stroke: #4f46e5; stroke-width: 1.8; fill: none; }
+    .dashed { stroke-dasharray: 5,4; }
+  </style>
+
+  <rect class="bg" width="1000" height="500" rx="12"/>
+  <text x="32" y="38" class="title">Fig 5.1: Work Breakdown Structure (WBS) Hierarchy</text>
+  <text x="32" y="56" class="subtitle">1.0 Vehicle Parking Management System (SmartPark — Course 24CS51)</text>
+
+  <!-- Root -->
+  <rect x="350" y="76" width="300" height="44" class="box" fill="#4f46e5" stroke="#3730a3"/>
+  <text x="500" y="103" text-anchor="middle" class="h1" style="fill:#ffffff">1.0 SmartPark System (VPMS)</text>
+
+  <!-- Horizontal Connector bar -->
+  <line x1="500" y1="120" x2="500" y2="144" class="edge"/>
+  <line x1="100" y1="144" x2="900" y2="144" class="edge"/>
+
+  <!-- Level 1 Columns (5 branches centered at 100, 300, 500, 700, 900) -->
+  <line x1="100" y1="144" x2="100" y2="165" class="edge"/>
+  <line x1="300" y1="144" x2="300" y2="165" class="edge"/>
+  <line x1="500" y1="144" x2="500" y2="165" class="edge"/>
+  <line x1="700" y1="144" x2="700" y2="165" class="edge"/>
+  <line x1="900" y1="144" x2="900" y2="165" class="edge"/>
+
+  <!-- L1 Nodes -->
+  <rect x="16" y="165" width="168" height="46" class="box" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="100" y="185" text-anchor="middle" class="h2">1.1 Planning &amp; SEPM</text>
+  <text x="100" y="201" text-anchor="middle" class="txt">Process, COCOMO, SCM</text>
+
+  <rect x="216" y="165" width="168" height="46" class="box" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="300" y="185" text-anchor="middle" class="h2">1.2 Backend &amp; DB</text>
+  <text x="300" y="201" text-anchor="middle" class="txt">REST API, Lock, Models</text>
+
+  <rect x="416" y="165" width="168" height="46" class="box" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="500" y="185" text-anchor="middle" class="h2">1.3 Frontend Client</text>
+  <text x="500" y="201" text-anchor="middle" class="txt">UI Pages, Map, PDF, PM</text>
+
+  <rect x="616" y="165" width="168" height="46" class="box" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="700" y="185" text-anchor="middle" class="h2">1.4 Security &amp; Infra</text>
+  <text x="700" y="201" text-anchor="middle" class="txt">RBAC, Local DB, Vercel</text>
+
+  <rect x="816" y="165" width="168" height="46" class="box" fill="#fdf2f8" stroke="#ec4899"/>
+  <text x="900" y="185" text-anchor="middle" class="h2">1.5 QA &amp; Verification</text>
+  <text x="900" y="201" text-anchor="middle" class="txt">34 Tests, E2E, RTM</text>
+
+  <!-- Leaf Tasks Column 1 -->
+  <line x1="100" y1="211" x2="100" y2="234" class="edge"/>
+  <rect x="16" y="234" width="168" height="58" class="box" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="26" y="254" class="h2">1.1.1 Requirements</text>
+  <text x="26" y="270" class="txt">14 FRs, 7 NFRs, Process</text>
+  <text x="26" y="284" class="txt">Selection Justification</text>
+
+  <rect x="16" y="306" width="168" height="58" class="box" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="26" y="326" class="h2">1.1.2 Effort &amp; Risk</text>
+  <text x="26" y="342" class="txt">KLOC &amp; Basic COCOMO</text>
+  <text x="26" y="356" class="txt">7-Item Risk Register</text>
+
+  <rect x="16" y="378" width="168" height="58" class="box" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="26" y="398" class="h2">1.1.3 SCM &amp; Docs</text>
+  <text x="26" y="414" class="txt">Annotated Git Tags,</text>
+  <text x="26" y="428" class="txt">Tables, Figures &amp; Demo</text>
+
+  <!-- Leaf Tasks Column 2 -->
+  <line x1="300" y1="211" x2="300" y2="234" class="edge"/>
+  <rect x="216" y="234" width="168" height="58" class="box" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="226" y="254" class="h2">1.2.1 Mongoose Models</text>
+  <text x="226" y="270" class="txt">User, Lot, Slot, Booking</text>
+  <text x="226" y="284" class="txt">Seed &amp; Backup Scripts</text>
+
+  <rect x="216" y="306" width="168" height="58" class="box" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="226" y="326" class="h2">1.2.2 Auth &amp; Lots API</text>
+  <text x="226" y="342" class="txt">JWT Auth, Profile, CRUD</text>
+  <text x="226" y="356" class="txt">Window Availability</text>
+
+  <rect x="216" y="378" width="168" height="58" class="box" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="226" y="398" class="h2">1.2.3 Booking Engine</text>
+  <text x="226" y="414" class="txt">Atomic Lock, Fare, Cancel</text>
+  <text x="226" y="428" class="txt">&amp; Midnight Hours Rule</text>
+
+  <!-- Leaf Tasks Column 3 -->
+  <line x1="500" y1="211" x2="500" y2="234" class="edge"/>
+  <rect x="416" y="234" width="168" height="58" class="box" fill="#ffffff" stroke="#fde68a"/>
+  <text x="426" y="254" class="h2">1.3.1 Discovery &amp; Grid</text>
+  <text x="426" y="270" class="txt">Landing, Filters, Map</text>
+  <text x="426" y="284" class="txt">10s Auto-Sync SlotGrid</text>
+
+  <rect x="416" y="306" width="168" height="58" class="box" fill="#ffffff" stroke="#fde68a"/>
+  <text x="426" y="326" class="h2">1.3.2 Booking &amp; Ticket</text>
+  <text x="426" y="342" class="txt">Plate Validation, QR Pass</text>
+  <text x="426" y="356" class="txt">jsPDF A5 Ticket Export</text>
+
+  <rect x="416" y="378" width="168" height="58" class="box" fill="#ffffff" stroke="#fde68a"/>
+  <text x="426" y="398" class="h2">1.3.3 Admin &amp; SEPM UI</text>
+  <text x="426" y="414" class="txt">Recharts Stats &amp; CRUD</text>
+  <text x="426" y="428" class="txt">/project-management</text>
+
+  <!-- Leaf Tasks Column 4 -->
+  <line x1="700" y1="211" x2="700" y2="234" class="edge"/>
+  <rect x="616" y="234" width="168" height="58" class="box" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="626" y="254" class="h2">1.4.1 API Hardening</text>
+  <text x="626" y="270" class="txt">Helmet, Mongo Sanitize</text>
+  <text x="626" y="284" class="txt">Rate Limit &amp; Role Guard</text>
+
+  <rect x="616" y="306" width="168" height="58" class="box" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="626" y="326" class="h2">1.4.2 Local Zero-Setup</text>
+  <text x="626" y="342" class="txt">--local-db Memory DB</text>
+  <text x="626" y="356" class="txt">One-Command npm run dev</text>
+
+  <rect x="616" y="378" width="168" height="58" class="box" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="626" y="398" class="h2">1.4.3 Cloud Deployment</text>
+  <text x="626" y="414" class="txt">Vercel Serverless Adapter</text>
+  <text x="626" y="428" class="txt">&amp; MongoDB Atlas Pool</text>
+
+  <!-- Leaf Tasks Column 5 -->
+  <line x1="900" y1="211" x2="900" y2="234" class="edge"/>
+  <rect x="816" y="234" width="168" height="58" class="box" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="826" y="254" class="h2">1.5.1 Unit Tests (12)</text>
+  <text x="826" y="270" class="txt">Validators, Booking Rules,</text>
+  <text x="826" y="284" class="txt">RBAC, Model Serializers</text>
+
+  <rect x="816" y="306" width="168" height="58" class="box" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="826" y="326" class="h2">1.5.2 API &amp; Sys (22)</text>
+  <text x="826" y="342" class="txt">Endpoints, Concurrency</text>
+  <text x="826" y="356" class="txt">Seed &amp; Backup Tests</text>
+
+  <rect x="816" y="378" width="168" height="58" class="box" fill="#ffffff" stroke="#fbcfe8"/>
+  <text x="826" y="398" class="h2">1.5.3 Acceptance &amp; E2E</text>
+  <text x="826" y="414" class="txt">Playwright 390/768/1440</text>
+  <text x="826" y="428" class="txt">Traceability Matrix</text>
+</svg>

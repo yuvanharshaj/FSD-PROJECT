@@ -17,6 +17,7 @@ import MyBookings from './pages/MyBookings';
 import AdminDashboard from './pages/AdminDashboard';
 import LoginRegister from './pages/LoginRegister';
 import Profile from './pages/Profile';
+import ProjectManagement from './pages/ProjectManagement';
 import NotFound from './pages/NotFound';
 
 // Root application component configuring React Router, Auth and Theme providers, and layout structure
@@ -35,6 +36,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Landing />} />
                 <Route path="/find" element={<FindParking />} />
+                <Route path="/project-management" element={<ProjectManagement />} />
                 <Route path="/lots/:id" element={<LotDetails />} />
                 
                 {/* Protected Driver Routes */}

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+    .subtitle { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #64748b; }
+    .h1 { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .h2 { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #334155; }
+    .txt { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+    .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 10px; fill: #334155; }
+    .badge { font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 10px; font-weight: 700; }
+    .box { rx: 10; ry: 10; stroke-width: 1.5; filter: url(#shadow); }
+    .edge { stroke: #475569; stroke-width: 1.6; fill: none; }
+    .edge-indigo { stroke: #4f46e5; stroke-width: 1.8; fill: none; }
+    .dashed { stroke-dasharray: 5,4; }
+  </style>
+
+  <rect class="bg" width="960" height="500" rx="12"/>
+  <text x="32" y="38" class="title">Fig 1.2: MongoDB / Mongoose Entity-Relationship Diagram</text>
+  <text x="32" y="56" class="subtitle">Collections, Primary/Foreign References, Unique Constraints, and Concurrency Indexes</text>
+
+  <!-- User -->
+  <rect x="40" y="88" width="240" height="165" class="box" fill="#ffffff" stroke="#6366f1"/>
+  <rect x="40" y="88" width="240" height="30" rx="10" fill="#4f46e5"/>
+  <text x="160" y="108" text-anchor="middle" class="h1" style="fill:#ffffff">USER (users)</text>
+  <text x="54" y="138" class="mono">PK _id : ObjectId</text>
+  <text x="54" y="156" class="mono">   name : String (req)</text>
+  <text x="54" y="174" class="mono">UK email : String (lowercase)</text>
+  <text x="54" y="192" class="mono">   password : String (bcrypt)</text>
+  <text x="54" y="210" class="mono">   role : user | admin</text>
+  <text x="54" y="228" class="mono">   vehicleNumber : String</text>
+  <text x="54" y="244" class="mono">   timestamps (created/updated)</text>
+
+  <!-- ParkingLot -->
+  <rect x="660" y="88" width="260" height="182" class="box" fill="#ffffff" stroke="#10b981"/>
+  <rect x="660" y="88" width="260" height="30" rx="10" fill="#10b981"/>
+  <text x="790" y="108" text-anchor="middle" class="h1" style="fill:#ffffff">PARKING_LOT (parkinglots)</text>
+  <text x="674" y="138" class="mono">PK _id : ObjectId</text>
+  <text x="674" y="156" class="mono">   name, address, city : String</text>
+  <text x="674" y="174" class="mono">   lat, lng : Number</text>
+  <text x="674" y="192" class="mono">   totalSlots : Number</text>
+  <text x="674" y="210" class="mono">   pricePerHour : Number</text>
+  <text x="674" y="228" class="mono">   openTime, closeTime : String</text>
+  <text x="674" y="246" class="mono">   imageUrl : String</text>
+
+  <!-- Slot -->
+  <rect x="660" y="310" width="260" height="156" class="box" fill="#ffffff" stroke="#f59e0b"/>
+  <rect x="660" y="310" width="260" height="30" rx="10" fill="#d97706"/>
+  <text x="790" y="330" text-anchor="middle" class="h1" style="fill:#ffffff">SLOT (slots)</text>
+  <text x="674" y="360" class="mono">PK _id : ObjectId</text>
+  <text x="674" y="378" class="mono">FK lot : ObjectId -&gt; ParkingLot</text>
+  <text x="674" y="396" class="mono">UK slotNumber : String (w/ lot)</text>
+  <text x="674" y="414" class="mono">   type : car|bike|ev|accessible</text>
+  <text x="674" y="432" class="mono">   status : available|maintenance</text>
+  <text x="674" y="450" class="mono">   lockExpiresAt : Date (mutex)</text>
+
+  <!-- Booking -->
+  <rect x="320" y="220" width="285" height="240" class="box" fill="#ffffff" stroke="#0f172a"/>
+  <rect x="320" y="220" width="285" height="30" rx="10" fill="#0f172a"/>
+  <text x="462" y="240" text-anchor="middle" class="h1" style="fill:#ffffff">BOOKING (bookings)</text>
+  <text x="334" y="270" class="mono">PK _id : ObjectId</text>
+  <text x="334" y="288" class="mono">FK user : ObjectId -&gt; User</text>
+  <text x="334" y="306" class="mono">FK lot : ObjectId -&gt; ParkingLot</text>
+  <text x="334" y="324" class="mono">FK slot : ObjectId -&gt; Slot</text>
+  <text x="334" y="342" class="mono">   vehicleNumber : String</text>
+  <text x="334" y="360" class="mono">   startTime, endTime : Date</text>
+  <text x="334" y="378" class="mono">   totalAmount : Number</text>
+  <text x="334" y="396" class="mono">   status : confirmed|completed|cancelled</text>
+  <text x="334" y="414" class="mono">UK ticketCode : String (SPK-...)</text>
+  <text x="334" y="436" class="mono">IX (slot, status, start, end)</text>
+  <text x="334" y="452" class="mono">UX partial confirmed (slot,start,end)</text>
+
+  <!-- Relations -->
+  <path d="M 280 175 L 390 175 L 390 216" class="edge-indigo" marker-end="url(#arrow-indigo)"/>
+  <text x="335" y="167" text-anchor="middle" class="badge" fill="#4f46e5">1 : N places</text>
+
+  <path d="M 660 175 L 540 175 L 540 216" class="edge" marker-end="url(#arrow)"/>
+  <text x="600" y="167" text-anchor="middle" class="badge" fill="#334155">1 : N hosts</text>
+
+  <line x1="790" y1="270" x2="790" y2="306" class="edge" marker-end="url(#arrow)"/>
+  <text x="828" y="293" class="badge" fill="#334155">1 : N contains</text>
+
+  <path d="M 660 390 L 609 390" class="edge-indigo" marker-end="url(#arrow-indigo)"/>
+  <text x="635" y="378" text-anchor="middle" class="badge" fill="#4f46e5">1 : N</text>
+</svg>

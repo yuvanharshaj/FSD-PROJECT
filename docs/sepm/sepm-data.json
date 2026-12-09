@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Vehicle Parking Management System",
+    "productName": "SmartPark",
+    "course": "24CS51 Software Engineering & Project Management",
+    "courseCode": "24CS51",
+    "institution": "East Point College of Engineering & Technology (EPCET), Bengaluru",
+    "department": "Department of Computer Science & Engineering",
+    "guide": {
+      "name": "Prof. Madhu Shree R",
+      "designation": "Assistant Professor",
+      "department": "Dept of CSE, EPCET"
+    },
+    "team": [
+      {
+        "usn": "1EP24CS124",
+        "name": "SIVANESAN S",
+        "gitEvidence": false,
+        "commitsAuthored": 0,
+        "responsibility": "TO BE CONFIRMED BY TEAM"
+      },
+      {
+        "usn": "1EP24CS143",
+        "name": "SHREYAS M",
+        "gitEvidence": false,
+        "commitsAuthored": 0,
+        "responsibility": "TO BE CONFIRMED BY TEAM"
+      },
+      {
+        "usn": "1EP24CS163",
+        "name": "V MADHUSUDHAN",
+        "gitEvidence": false,
+        "commitsAuthored": 0,
+        "responsibility": "TO BE CONFIRMED BY TEAM"
+      },
+      {
+        "usn": "1EP24CS181",
+        "name": "YUVAN HARSHAJ",
+        "gitEvidence": true,
+        "commitsAuthored": 0,
+        "responsibility": "Full-stack implementation, Express REST API & MongoDB schemas, React SPA & SlotGrid UI, validation/PDF hardening, deployment, automated test suite & SEPM artifacts (verified via git author yuvanharshaj)"
+      }
+    ],
+    "repositoryUrl": "https://github.com/yuvanharshaj/FSD-PROJECT",
+    "activeBranch": "sepm-mini-project",
+    "deployedClientUrl": "https://smartpark-client.vercel.app"
+  },
+  "overviewTable11": [
+    { "attribute": "Project Title", "value": "Vehicle Parking Management System" },
+    { "attribute": "Software Product", "value": "SmartPark" },
+    { "attribute": "Course Code & Name", "value": "24CS51 Software Engineering & Project Management" },
+    { "attribute": "Process Model", "value": "Incremental Process Model (4 Increments)" },
+    { "attribute": "Technology Stack", "value": "React 18, Vite, Tailwind CSS, Node.js, Express, MongoDB (Mongoose), JWT" },
+    { "attribute": "Local Database Fallback", "value": "mongodb-memory-server (auto-seeded offline demo mode)" },
+    { "attribute": "Project Guide", "value": "Prof. Madhu Shree R, Assistant Professor, Dept of CSE, EPCET" },
+    { "attribute": "Repository", "value": "https://github.com/yuvanharshaj/FSD-PROJECT (branch: sepm-mini-project)" }
+  ],
+  "processModel": {
+    "selected": "Incremental",
+    "rationale": "SmartPark decomposes naturally into independently deliverable vertical slices: core REST/DB engine (Inc 1), interactive React driver and admin UI (Inc 2), validation/PDF/serverless hardening (Inc 3), and SEPM verification & concurrency hardening (Inc 4). Each increment delivers working, testable software without blocking downstream integration.",
+    "phases": [
+      { "phase": "1. Communication & Requirements", "activity": "Extract FR/NFR specifications, slot states, concurrency rules, and validation regexes." },
+      { "phase": "2. Planning & Estimation", "activity": "Define increment sequence, WBS hierarchy, real commit milestones, KLOC & Basic COCOMO estimates, and risk register." },
+      { "phase": "3. Modeling & Design", "activity": "Design 3-tier Express/React architecture, Mongoose ER schemas (User, ParkingLot, Slot, Booking), and Tailwind UI components." },
+      { "phase": "4. Construction & Testing", "activity": "Implement each increment's code and execute unit, integration, system, and Playwright regression checks." },
+      { "phase": "5. Delivery & Feedback", "activity": "Tag verified increment commits in Git and prepare offline localhost demo + production Vercel artifacts." }
+    ],
+    "table21Comparison": [],
+    "table31NotSelected": []
+  },
+  "increments": [],
+  "requirements": {
+    "functional": [],
+    "nonFunctional": [],
+    "traceabilityTable62": []
+  },
+  "wbs": {
+    "root": "1.0 Vehicle Parking Management System (SmartPark)",
+    "table51Rows": []
+  },
+  "schedule": {
+    "table52Rows": [],
+    "notes": "Real commit dates extracted from git log."
+  },
+  "effort": {
+    "cocomoMode": "Organic",
+    "modeReason": "Small single-campus development team (<= 4 students), familiar MERN stack, clear well-understood parking reservation requirements, and total size under 50 KLOC cleanly satisfy Boehm's Organic Basic COCOMO criteria.",
+    "table53Coefficients": [
+      { "mode": "Organic (Selected)", "a": 2.4, "b": 1.05, "c": 2.5, "d": 0.38, "projectSize": "2 – 50 KLOC, small experienced team, familiar environment" },
+      { "mode": "Semi-Detached", "a": 3.0, "b": 1.12, "c": 2.5, "d": 0.35, "projectSize": "50 – 300 KLOC, mixed experience, moderate constraints" },
+      { "mode": "Embedded", "a": 3.6, "b": 1.2, "c": 2.5, "d": 0.32, "projectSize": "> 300 KLOC, tight hardware/real-time coupling" }
+    ],
+    "modulesLoc": [],
+    "totalLoc": 0,
+    "totalKloc": 0,
+    "cocomoCalculated": {
+      "effortPM": 0,
+      "durationMonths": 0,
+      "staffingPersons": 0
+    },
+    "actualMetrics": {
+      "enrolledTeamSize": 4,
+      "gitRecordedContributors": 1,
+      "firstCommit": "",
+      "lastCommit": "",
+      "calendarSpanDays": 0,
+      "activeCommitDays": 0
+    }
+  },
+  "risks": [],
+  "scm": {
+    "repositoryUrl": "https://github.com/yuvanharshaj/FSD-PROJECT",
+    "branches": [],
+    "tags": [],
+    "totalCommits": 0,
+    "contributors": [],
+    "changeControlSummary": []
+  },
+  "qaAndTools": [],
+  "testing": {
+    "summary": {},
+    "table61Rows": [],
+    "cases": [],
+    "acceptanceChecklist": []
+  }
+}
