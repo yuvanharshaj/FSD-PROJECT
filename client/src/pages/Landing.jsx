@@ -215,7 +215,7 @@ export default function Landing() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {lots.map((lot) => (
-              <LotCard key={lot._id} lot={lot} />
+              <LotCard key={lot._id} lot={lot} availableCount={lot.availableSlotsCount} />
             ))}
           </div>
         )}

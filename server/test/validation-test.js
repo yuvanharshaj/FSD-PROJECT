@@ -1,5 +1,6 @@
 const http = require('http');
 const app = require('../src/app');
+const { disconnectDB } = require('../src/config/db');
 
 // Automated validation and hardening verification suite
 async function runValidationTests() {
@@ -193,9 +194,11 @@ async function runValidationTests() {
       'Booking rejects past start time'
     );
 
-    // 12. Successful booking
-    const bookingStart = new Date(Date.now() + 3600000); // +1 hour
-    const bookingEnd = new Date(Date.now() + 3600000 * 3); // +3 hours
+    // 12. Successful booking (tomorrow 10:00 - 12:00 local time, guaranteed within lot hours)
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const bookingStart = new Date(tomorrow.getFullYear(), tomorrow.getMonth(), tomorrow.getDate(), 10, 0, 0);
+    const bookingEnd = new Date(tomorrow.getFullYear(), tomorrow.getMonth(), tomorrow.getDate(), 12, 0, 0);
     const goodBooking = await makeRequest('/api/bookings', {
       method: 'POST',
       headers: { Authorization: `Bearer ${userToken}` },
@@ -236,7 +239,9 @@ async function runValidationTests() {
     console.error('Validation test error:', err);
     process.exitCode = 1;
   } finally {
-    server.close();
+    await new Promise((resolve) => server.close(resolve));
+    await disconnectDB();
+    process.exit(process.exitCode || 0);
   }
 }
 

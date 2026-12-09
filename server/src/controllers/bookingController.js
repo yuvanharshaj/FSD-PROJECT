@@ -16,12 +16,26 @@ const checkOperatingHours = (start, end, openTime, closeTime) => {
   const startMin = start.getHours() * 60 + start.getMinutes();
   const endMin = end.getHours() * 60 + end.getMinutes();
 
+  const sameCalendarDay =
+    start.getFullYear() === end.getFullYear() &&
+    start.getMonth() === end.getMonth() &&
+    start.getDate() === end.getDate();
+
   if (closeMin >= openMin) {
+    // Daytime lot: must start and end on the same calendar day within open..close
+    if (!sameCalendarDay) return false;
     return startMin >= openMin && endMin <= closeMin;
   } else {
-    const isStartValid = startMin >= openMin || startMin <= closeMin;
-    const isEndValid = endMin >= openMin || endMin <= closeMin;
-    return isStartValid && isEndValid;
+    // Overnight lot (e.g. 18:00 - 06:00): allowed to span at most one midnight
+    const dayDiff = Math.round(
+      (new Date(end.getFullYear(), end.getMonth(), end.getDate()) -
+        new Date(start.getFullYear(), start.getMonth(), start.getDate())) /
+        (1000 * 60 * 60 * 24)
+    );
+    if (sameCalendarDay) {
+      return (startMin >= openMin && endMin >= openMin) || (startMin <= closeMin && endMin <= closeMin);
+    }
+    return dayDiff === 1 && startMin >= openMin && endMin <= closeMin;
   }
 };
 
@@ -290,5 +304,8 @@ module.exports = {
   createBooking,
   getMyBookings,
   cancelBooking,
-  getAllBookings
+  getAllBookings,
+  timeStringToMinutes,
+  checkOperatingHours,
+  generateTicketCode
 };

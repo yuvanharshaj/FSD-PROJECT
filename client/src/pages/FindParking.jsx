@@ -75,10 +75,20 @@ export default function FindParking() {
 
     const matchesPrice = lot.pricePerHour <= maxPrice;
 
-    // Availability filter
-    const matchesAvailability = !onlyAvailable || (lot.totalSlots > 0);
+    // Vehicle type availability filter using slotTypes returned by API
+    const matchesSlotType =
+      slotType === 'all' ||
+      !Array.isArray(lot.slotTypes) ||
+      lot.slotTypes.includes(slotType);
 
-    return matchesSearch && matchesPrice && matchesAvailability;
+    // Live free spot count check
+    const freeCount =
+      typeof lot.availableSlotsCount === 'number'
+        ? lot.availableSlotsCount
+        : lot.totalSlots;
+    const matchesAvailability = !onlyAvailable || freeCount > 0;
+
+    return matchesSearch && matchesPrice && matchesSlotType && matchesAvailability;
   });
 
   return (
@@ -213,7 +223,7 @@ export default function FindParking() {
       ) : viewMode === 'list' ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredLots.map((lot) => (
-            <LotCard key={lot._id} lot={lot} />
+            <LotCard key={lot._id} lot={lot} availableCount={lot.availableSlotsCount} />
           ))}
         </div>
       ) : (

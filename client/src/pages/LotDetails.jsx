@@ -33,14 +33,27 @@ export default function LotDetails() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  // Default time window: starting 30 minutes from now, lasting 2 hours in the future
-  const [startTime, setStartTime] = useState(() => {
-    return new Date(Date.now() + 30 * 60 * 1000);
-  });
+  // Initial smart default window: +30m..+150m if within 06:00-22:30, else tomorrow 10:00-12:00
+  const getInitialWindow = () => {
+    const start = new Date(Date.now() + 30 * 60 * 1000);
+    const end = new Date(Date.now() + 150 * 60 * 1000);
+    const sameDay = start.getDate() === end.getDate();
+    const startMin = start.getHours() * 60 + start.getMinutes();
+    const endMin = end.getHours() * 60 + end.getMinutes();
+    if (!sameDay || startMin < 360 || endMin > 1350) {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      return {
+        start: new Date(tomorrow.getFullYear(), tomorrow.getMonth(), tomorrow.getDate(), 10, 0, 0),
+        end: new Date(tomorrow.getFullYear(), tomorrow.getMonth(), tomorrow.getDate(), 12, 0, 0)
+      };
+    }
+    return { start, end };
+  };
 
-  const [endTime, setEndTime] = useState(() => {
-    return new Date(Date.now() + 150 * 60 * 1000); // 2.5 hours from now
-  });
+  const initialWindow = getInitialWindow();
+  const [startTime, setStartTime] = useState(() => initialWindow.start);
+  const [endTime, setEndTime] = useState(() => initialWindow.end);
 
   // Calculate duration in hours (rounded up)
   const durationMs = endTime.getTime() - startTime.getTime();

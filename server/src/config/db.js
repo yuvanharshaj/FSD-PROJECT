@@ -16,8 +16,10 @@ const connectDB = async () => {
     return cached.conn;
   }
 
-  const uri = process.env.MONGO_URI;
-  const isProduction = process.env.NODE_ENV === 'production';
+  const forceLocalMemory =
+    process.argv.includes('--local-db') || process.env.FORCE_MEMORY_DB === 'true';
+  const uri = forceLocalMemory ? '' : process.env.MONGO_URI;
+  const isProduction = !forceLocalMemory && process.env.NODE_ENV === 'production';
 
   // 1. Attempt connection with provided MONGO_URI
   if (uri && uri.trim() !== '') {

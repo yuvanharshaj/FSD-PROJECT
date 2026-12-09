@@ -19,12 +19,49 @@ const getLots = async (req, res, next) => {
       ];
     }
 
-    const lots = await ParkingLot.find(filter).sort({ createdAt: -1 });
+    const lots = await ParkingLot.find(filter).sort({ createdAt: -1 }).lean();
+
+    // Compute live availability counts & distinct vehicle types across the current 1-hour window
+    const lotIds = lots.map(l => l._id);
+    const now = new Date();
+    const oneHourLater = new Date(now.getTime() + 60 * 60 * 1000);
+
+    const [allSlots, activeBookings] = lotIds.length
+      ? await Promise.all([
+          Slot.find({ lot: { $in: lotIds } }).select('lot type status').lean(),
+          Booking.find({
+            lot: { $in: lotIds },
+            status: 'confirmed',
+            startTime: { $lt: oneHourLater },
+            endTime: { $gt: now }
+          }).select('lot slot').lean()
+        ])
+      : [[], []];
+
+    const bookedSlotIds = new Set(activeBookings.map(b => b.slot.toString()));
+
+    const enrichedLots = lots.map(lot => {
+      const lotIdStr = lot._id.toString();
+      const lotSlots = allSlots.filter(s => s.lot.toString() === lotIdStr);
+      const maintenanceSlots = lotSlots.filter(s => s.status === 'maintenance');
+      const freeSlots = lotSlots.filter(
+        s => s.status !== 'maintenance' && !bookedSlotIds.has(s._id.toString())
+      );
+      const slotTypes = Array.from(new Set(freeSlots.map(s => s.type)));
+
+      return {
+        ...lot,
+        totalSlots: lotSlots.length || lot.totalSlots,
+        availableSlotsCount: lotSlots.length ? freeSlots.length : lot.totalSlots,
+        maintenanceSlotsCount: maintenanceSlots.length,
+        slotTypes: slotTypes.length ? slotTypes : Array.from(new Set(lotSlots.map(s => s.type)))
+      };
+    });
 
     res.status(200).json({
       success: true,
-      count: lots.length,
-      lots
+      count: enrichedLots.length,
+      lots: enrichedLots
     });
   } catch (error) {
     next(error);

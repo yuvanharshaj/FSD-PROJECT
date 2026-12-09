@@ -3,6 +3,7 @@ const app = require('./app');
 const { connectDB, disconnectDB } = require('./config/db');
 
 const PORT = process.env.PORT || 5000;
+const isLocalMemory = process.argv.includes('--local-db') || process.env.FORCE_MEMORY_DB === 'true';
 
 // Local development and standalone server entry point
 const startServer = async () => {
@@ -12,7 +13,7 @@ const startServer = async () => {
     const server = app.listen(PORT, () => {
       console.log(`=========================================`);
       console.log(` SmartPark Server listening on port ${PORT}`);
-      console.log(` Environment: ${process.env.NODE_ENV || 'development'}`);
+      console.log(` Mode: ${isLocalMemory ? 'Local Offline (In-Memory Auto-Seeded)' : (process.env.NODE_ENV || 'development')}`);
       console.log(` URL: http://localhost:${PORT}`);
       console.log(`=========================================`);
     });
