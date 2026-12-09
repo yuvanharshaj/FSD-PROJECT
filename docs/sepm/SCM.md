@@ -16,7 +16,7 @@ Each increment is pinned to a real, unmodified commit SHA-1 using annotated Git 
 | `inc-3-hardening-deploy` | `669d41bf4e1c0f4f58079bfdf23cbb0710f06d26` | 2026-11-07 14:09:59 +0530 | Shared regex validation, A5 PDF tickets, serverless split, Atlas & Vercel |
 | `inc-4-sepm-platform` | `c2032ddd2e93f7a9a4947e188171578c6f7172da` | 2026-12-09 22:26:45 +0530 | Race-condition & midnight boundary fixes, 34-test suite, `/project-management` SPA |
 
-*(Follow-up SEPM documentation, tables, and screenshot assets are finalized cleanly on branch `sepm-mini-project` for a total of 20 commits.)*
+*(Follow-up SEPM documentation, tables, and screenshot assets are finalized cleanly on branch `sepm-mini-project` for a total of 21 commits.)*
 
 ## 3. Configuration Items & Exclusions (`.gitignore`)
 - Tracked environment templates only: `.env.example`, `server/.env.example`, `client/.env.example`.
@@ -24,5 +24,5 @@ Each increment is pinned to a real, unmodified commit SHA-1 using annotated Git 
 
 ## 4. Change Control & Contributor Attribution
 - Prior to branching for 24CS51, 15 commits existed on `main`, all authored by `yuvanharshaj <yuvanharshaj@gmail.com>`.
-- Subsequent 5 commits on `sepm-mini-project` were authored under the same Git identity (20 total commits).
+- Subsequent 6 commits on `sepm-mini-project` were authored under the same Git identity (21 total commits).
 - Individual responsibilities for team members without Git author entries (`SIVANESAN S`, `SHREYAS M`, `V MADHUSUDHAN`) are documented as `TO BE CONFIRMED BY TEAM`.

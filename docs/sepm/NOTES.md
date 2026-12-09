@@ -6,7 +6,7 @@
    - No git commits were squashed, rewritten, or back-dated.
 
 2. **Team Authorship & Missing Evidence Protocol (`TO BE CONFIRMED BY TEAM`)**:
-   - `git shortlog -s -n -e HEAD` confirms all 20 commits belong to `yuvanharshaj <yuvanharshaj@gmail.com>`.
+   - `git shortlog -s -n -e HEAD` confirms all 21 commits belong to `yuvanharshaj <yuvanharshaj@gmail.com>`.
    - Therefore, SIVANESAN S (`1EP24CS124`), SHREYAS M (`1EP24CS143`), and V MADHUSUDHAN (`1EP24CS163`) have responsibilities marked `TO BE CONFIRMED BY TEAM` rather than fabricating unverified Git attribution.
    - Similarly, formal college review dates and viva evaluation sign-off dates in Schedule Table 5.2 and Fig 5.2 are marked `TO BE CONFIRMED BY TEAM`.
 

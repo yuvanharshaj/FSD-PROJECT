@@ -7,9 +7,9 @@
     "institution": "East Point College of Engineering & Technology (EPCET), Bengaluru",
     "department": "Department of Computer Science & Engineering",
     "guide": {
-      "name": "Prof. Madhu Shree R",
-      "designation": "Assistant Professor",
-      "department": "Dept of CSE, EPCET"
+      "name": "Dr Pavan G P",
+      "designation": "Associate Professor",
+      "department": "Dept. of CSE, EPCET"
     },
     "team": [
       {
@@ -37,8 +37,8 @@
         "usn": "1EP24CS181",
         "name": "YUVAN HARSHAJ",
         "gitEvidence": true,
-        "commitsAuthored": 20,
-        "responsibility": "All 20 repository commits (yuvanharshaj@gmail.com): Express REST API, Mongoose schemas, React UI, SlotGrid, validation/PDF hardening, deployment, 34-test suite, and /project-management portal"
+        "commitsAuthored": 21,
+        "responsibility": "All 21 repository commits (yuvanharshaj@gmail.com): Express REST API, Mongoose schemas, React UI, SlotGrid, validation/PDF hardening, deployment, 34-test suite, and /project-management portal"
       }
     ],
     "repositoryUrl": "https://github.com/yuvanharshaj/FSD-PROJECT",
@@ -80,7 +80,7 @@
     },
     {
       "attribute": "Project Guide",
-      "value": "Prof. Madhu Shree R, Assistant Professor, Dept of CSE, EPCET"
+      "value": "Dr Pavan G P, Associate Professor, Dept. of CSE, EPCET"
     },
     {
       "attribute": "Repository & Branch",
@@ -668,7 +668,7 @@
         "milestone": "M7: Team Contribution Sign-Off & Faculty Guide Review / Viva",
         "start": "TO BE CONFIRMED BY TEAM",
         "end": "TO BE CONFIRMED BY TEAM",
-        "evidence": "Prof. Madhu Shree R + 4 team members",
+        "evidence": "Dr Pavan G P + 4 team members",
         "status": "TO BE CONFIRMED BY TEAM"
       }
     ],
@@ -870,12 +870,12 @@
         "message": "Increment 4: Bug fixes, atomic slot lock, 34-test suite & read-only /project-management portal"
       }
     ],
-    "totalCommits": 20,
+    "totalCommits": 21,
     "contributors": [
       {
         "author": "yuvanharshaj",
         "email": "yuvanharshaj@gmail.com",
-        "commits": 20
+        "commits": 21
       }
     ],
     "changeControlSummary": [
@@ -931,7 +931,7 @@
       "category": "Version Control & Baselines",
       "tool": "Git Annotated Tags & Branch Isolation",
       "commandOrVersion": "git tag -a inc-1..inc-4",
-      "purpose": "Tracks 20 commits cleanly across 4 increment tags without altering main",
+      "purpose": "Tracks 21 commits cleanly across 4 increment tags without altering main",
       "status": "VERIFIED"
     }
   ],

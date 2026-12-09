@@ -32,7 +32,7 @@ npm run dev
 ## 4. SEPM Project Management Portal (4:00 – 5:00)
 1. Click **Project Management** in the main navbar (`/project-management`).
 2. Step across the 11 tabs:
-   - **Overview** -> Title, Team, Guide (`Prof. Madhu Shree R`), `Table 1.1`, `Fig 1.1` Architecture, `Fig 1.2` ER Schema.
+   - **Overview** -> Title, Team, Guide (`Dr Pavan G P`), `Table 1.1`, `Fig 1.1` Architecture, `Fig 1.2` ER Schema.
    - **Process Model** -> Incremental selection justification (`Table 2.1`, `Table 3.1`, `Fig 3.1`).
    - **Increments & WBS & Gantt** -> Verified commit timeline (`Fig 4.1`, `Fig 5.1`, `Fig 5.2`, `Table 5.2`).
    - **Effort** -> Exact measured `9.521 KLOC` per module + live Basic COCOMO (`Organic`: `25.58 PM`, `8.57 mo`, `2.98 persons`) beside actual git duration.

@@ -69,9 +69,9 @@ Current recorded automated status: **34/34 tests PASSED** (`docs/sepm/test-resul
 ## Team & Supervision
 
 - **Course**: 24CS51 Software Engineering & Project Management
-- **Guide**: Prof. Madhu Shree R, Assistant Professor, Dept of CSE, EPCET
+- **Guide**: Dr Pavan G P, Associate Professor, Dept. of CSE, EPCET
 - **Team Members**:
   - SIVANESAN S (`1EP24CS124`) — Responsibility: TO BE CONFIRMED BY TEAM
   - SHREYAS M (`1EP24CS143`) — Responsibility: TO BE CONFIRMED BY TEAM
   - V MADHUSUDHAN (`1EP24CS163`) — Responsibility: TO BE CONFIRMED BY TEAM
-  - YUVAN HARSHAJ (`1EP24CS181`) — Authored all 20 Git commits (`yuvanharshaj@gmail.com`) across backend, frontend, tests, and SEPM artifacts
+  - YUVAN HARSHAJ (`1EP24CS181`) — Authored all 21 Git commits (`yuvanharshaj@gmail.com`) across backend, frontend, tests, and SEPM artifacts
