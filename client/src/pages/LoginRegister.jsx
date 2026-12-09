@@ -298,7 +298,7 @@ export default function LoginRegister({ initialMode = 'login' }) {
                     value={formData.name}
                     onChange={handleChange}
                     onBlur={() => handleBlur('name')}
-                    placeholder="e.g. Yuvan Harsha"
+                    placeholder="e.g. JohnDoe"
                     className={`w-full pl-10 pr-10 py-2.5 rounded-xl border text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 ${
                       errors.name
                         ? 'border-red-500 bg-red-50/20 dark:bg-red-950/20 focus:ring-red-500'

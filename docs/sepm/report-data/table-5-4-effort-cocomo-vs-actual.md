@@ -11,4 +11,4 @@
 | COCOMO Duration (D) | 2.5 * (25.58)^0.38 | 8.57 Months |
 | COCOMO Average Staffing (P) | 25.58 / 8.57 | 2.98 Persons |
 | Actual Team Size | Enrolled team vs git authorship | 4 enrolled (1 git contributor recorded; 3 TO BE CONFIRMED BY TEAM) |
-| Actual Elapsed Duration | 2026-11-07 10:31 IST to 2026-12-09 (branch sepm-mini-project) | 32 calendar days (3 active commit days; 19 commits) |
+| Actual Elapsed Duration | 2026-11-07 10:31 IST to 2026-12-09 (branch sepm-mini-project) | 32 calendar days (3 active commit days; 20 commits) |
