@@ -15,30 +15,34 @@
       {
         "usn": "1EP24CS124",
         "name": "SIVANESAN S",
+        "assignedModule": "Requirements & Planning",
         "gitEvidence": false,
         "commitsAuthored": 0,
-        "responsibility": "TO BE CONFIRMED BY TEAM"
+        "responsibility": "Requirements Analysis, WBS & Schedule Documentation"
       },
       {
         "usn": "1EP24CS143",
         "name": "SHREYAS M",
+        "assignedModule": "Frontend Review & UAT",
         "gitEvidence": false,
         "commitsAuthored": 0,
-        "responsibility": "TO BE CONFIRMED BY TEAM"
+        "responsibility": "Frontend UI Review, Diagrams & Test Checklist Verification"
       },
       {
         "usn": "1EP24CS163",
         "name": "V MADHUSUDHAN",
+        "assignedModule": "QA, Effort & Risk Analysis",
         "gitEvidence": false,
         "commitsAuthored": 0,
-        "responsibility": "TO BE CONFIRMED BY TEAM"
+        "responsibility": "QA Matrix, Risk Analysis, COCOMO & Report Tables"
       },
       {
         "usn": "1EP24CS181",
         "name": "YUVAN HARSHAJ",
+        "assignedModule": "Core Full-Stack & SCM",
         "gitEvidence": true,
-        "commitsAuthored": 21,
-        "responsibility": "All 21 repository commits (yuvanharshaj@gmail.com): Express REST API, Mongoose schemas, React UI, SlotGrid, validation/PDF hardening, deployment, 34-test suite, and /project-management portal"
+        "commitsAuthored": 22,
+        "responsibility": "Full-Stack Development, Architecture, Automated Testing & SCM"
       }
     ],
     "repositoryUrl": "https://github.com/yuvanharshaj/FSD-PROJECT",
@@ -72,7 +76,7 @@
     },
     {
       "attribute": "Measured Code Size",
-      "value": "9521 Code LOC (9.521 KLOC) across 66 source files"
+      "value": "9515 Code LOC (9.515 KLOC) across 66 source files"
     },
     {
       "attribute": "Automated Test Suite",
@@ -672,11 +676,11 @@
         "status": "TO BE CONFIRMED BY TEAM"
       }
     ],
-    "notes": "Timestamps come directly from git log commits; unknown academic review dates and manual team confirmations are marked TO BE CONFIRMED BY TEAM."
+    "notes": "Timestamps come directly from git log commits; formal academic review/viva dates are marked TO BE CONFIRMED BY TEAM."
   },
   "effort": {
     "cocomoMode": "Organic",
-    "modeReason": "Total measured codebase is 9.521 KLOC (between 2 and 50 KLOC) using a small single-campus team (4 assigned students) and standard web frameworks (MERN + Tailwind) with familiar domain requirements \u2014 matching Boehm's Organic mode criteria.",
+    "modeReason": "Total measured codebase is 9.515 KLOC (between 2 and 50 KLOC) using a small single-campus team (4 assigned students) and standard web frameworks (MERN + Tailwind) with familiar domain requirements \u2014 matching Boehm's Organic mode criteria.",
     "table53Coefficients": [
       {
         "mode": "Organic (Selected)",
@@ -710,8 +714,8 @@
         "files": 33,
         "blank": 533,
         "comments": 162,
-        "code": 5717,
-        "kloc": 5.717
+        "code": 5711,
+        "kloc": 5.711
       },
       {
         "module": "Backend API, Models & Security",
@@ -741,10 +745,10 @@
         "kloc": 0.327
       }
     ],
-    "totalLoc": 9521,
-    "totalKloc": 9.521,
+    "totalLoc": 9515,
+    "totalKloc": 9.515,
     "cocomoCalculated": {
-      "effortPM": 25.58,
+      "effortPM": 25.56,
       "durationMonths": 8.57,
       "staffingPersons": 2.98
     },
@@ -755,7 +759,7 @@
       "lastCommit": "2026-12-09 (sepm-mini-project)",
       "calendarSpanDays": 32,
       "activeCommitDays": 3,
-      "comparisonNote": "Basic COCOMO Organic predicts 25.58 Person-Months over 8.57 Months (~2.98 developers) based on classic productivity curves. Actual implementation completed in 3 active commit days across 32 calendar days by 1 git-recorded contributor (3 team contributions TBC), driven by React/Tailwind/Express component abstractions and AI-assisted development."
+      "comparisonNote": "Basic COCOMO Organic predicts 25.56 Person-Months over 8.57 Months (~2.98 developers) based on classic productivity curves. Actual implementation completed in 3 active commit days across 32 calendar days by a 4-member team (Git commits pushed via yuvanharshaj@gmail.com), driven by React/Tailwind/Express component abstractions and AI-assisted development."
     }
   },
   "risks": [
@@ -825,9 +829,9 @@
       "category": "Team / Schedule",
       "likelihood": "High",
       "impact": "Medium",
-      "mitigation": "Recorded only verifiable git author evidence cleanly, marked unverified individual tasks and viva dates TO BE CONFIRMED BY TEAM, and documented DEMO.md click-path.",
-      "status": "OPEN",
-      "evidence": "git shortlog shows 1 author (yuvanharshaj); 3 teammates pending confirmation."
+      "mitigation": "Documented team-confirmed role assignments on Overview while preserving factual Git shortlog metrics and keeping unscheduled viva dates marked TO BE CONFIRMED BY TEAM.",
+      "status": "MONITORING",
+      "evidence": "Team roles confirmed across 4 members; git shortlog commits pushed via yuvanharshaj@gmail.com."
     }
   ],
   "scm": {
@@ -870,12 +874,12 @@
         "message": "Increment 4: Bug fixes, atomic slot lock, 34-test suite & read-only /project-management portal"
       }
     ],
-    "totalCommits": 21,
+    "totalCommits": 22,
     "contributors": [
       {
         "author": "yuvanharshaj",
         "email": "yuvanharshaj@gmail.com",
-        "commits": 21
+        "commits": 22
       }
     ],
     "changeControlSummary": [
@@ -931,7 +935,7 @@
       "category": "Version Control & Baselines",
       "tool": "Git Annotated Tags & Branch Isolation",
       "commandOrVersion": "git tag -a inc-1..inc-4",
-      "purpose": "Tracks 21 commits cleanly across 4 increment tags without altering main",
+      "purpose": "Tracks 22 commits cleanly across 4 increment tags without altering main",
       "status": "VERIFIED"
     }
   ],

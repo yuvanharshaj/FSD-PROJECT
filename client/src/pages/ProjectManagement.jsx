@@ -266,11 +266,11 @@ export default function ProjectManagement() {
             </div>
           </div>
 
-          {/* Team Members & Verified Authorship Table */}
+          {/* Team Members & Assigned Roles Table */}
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
               <Users className="w-5 h-5 text-indigo-500" />
-              <span>Team Members & Repository-Evidenced Responsibilities</span>
+              <span>Team Members &amp; Assigned Responsibilities</span>
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
@@ -278,8 +278,8 @@ export default function ProjectManagement() {
                   <tr className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 uppercase text-[10px]">
                     <th className="py-2.5 px-3 rounded-l-xl">USN</th>
                     <th className="py-2.5 px-3">Student Name</th>
-                    <th className="py-2.5 px-3">Git Commits</th>
-                    <th className="py-2.5 px-3 rounded-r-xl">Evidenced Responsibility</th>
+                    <th className="py-2.5 px-3">Assigned Module / Role</th>
+                    <th className="py-2.5 px-3 rounded-r-xl">Responsibility</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -292,18 +292,12 @@ export default function ProjectManagement() {
                         {member.name}
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
-                        {member.gitEvidence ? (
-                          <StatusBadge status={`${member.commitsAuthored} Commits`} />
-                        ) : (
-                          <span className="text-slate-400 font-mono">0 (No git author record)</span>
-                        )}
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                          {member.assignedModule}
+                        </span>
                       </td>
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">
-                        {member.responsibility === 'TO BE CONFIRMED BY TEAM' ? (
-                          <StatusBadge status="TO BE CONFIRMED BY TEAM" />
-                        ) : (
-                          member.responsibility
-                        )}
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300 font-medium">
+                        {member.responsibility}
                       </td>
                     </tr>
                   ))}
@@ -747,7 +741,7 @@ export default function ProjectManagement() {
                     <tr>
                       <th className="py-3 pr-4 font-bold text-slate-600 dark:text-slate-400">Assigned Team Size</th>
                       <td className="py-3 font-bold text-slate-900 dark:text-white">
-                        {effort.actualMetrics?.enrolledTeamSize} members ({effort.actualMetrics?.gitRecordedContributors} git author recorded; 3 TO BE CONFIRMED BY TEAM)
+                        {effort.actualMetrics?.enrolledTeamSize} members (team-confirmed roles; {effort.actualMetrics?.gitRecordedContributors} primary git author recorded in repo logs)
                       </td>
                     </tr>
                     <tr>
@@ -932,8 +926,8 @@ export default function ProjectManagement() {
                   </tbody>
                 </table>
               </div>
-              <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-[11px] text-amber-900 dark:text-amber-300">
-                Only commits present in <code className="font-mono">git shortlog -sn</code> are attributed above. Other team members' contributions remain marked <strong>TO BE CONFIRMED BY TEAM</strong>.
+              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
+                Commits in <code className="font-mono">git shortlog -sn</code> were pushed via the primary maintainer Git account; team-confirmed module and QA assignments across all 4 members are displayed on the Overview tab.
               </div>
             </div>
           </div>

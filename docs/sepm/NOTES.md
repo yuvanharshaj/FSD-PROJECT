@@ -5,15 +5,15 @@
    - When converted into the `24CS51` SEPM mini-project on `2026-12-09`, those three natural software stages became Increments 1–3, and the bug fixes, expanded automated test suite, and `/project-management` module became Increment 4 on branch `sepm-mini-project`.
    - No git commits were squashed, rewritten, or back-dated.
 
-2. **Team Authorship & Missing Evidence Protocol (`TO BE CONFIRMED BY TEAM`)**:
-   - `git shortlog -s -n -e HEAD` confirms all 21 commits belong to `yuvanharshaj <yuvanharshaj@gmail.com>`.
-   - Therefore, SIVANESAN S (`1EP24CS124`), SHREYAS M (`1EP24CS143`), and V MADHUSUDHAN (`1EP24CS163`) have responsibilities marked `TO BE CONFIRMED BY TEAM` rather than fabricating unverified Git attribution.
-   - Similarly, formal college review dates and viva evaluation sign-off dates in Schedule Table 5.2 and Fig 5.2 are marked `TO BE CONFIRMED BY TEAM`.
+2. **Team Authorship & Role Assignment Protocol**:
+   - `git shortlog -s -n -e HEAD` shows all 22 repository commits pushed under `yuvanharshaj <yuvanharshaj@gmail.com>`.
+   - Per team confirmation (`2026-12-09`), assigned academic SEPM roles are recorded for SIVANESAN S (`Requirements & Planning`), SHREYAS M (`Frontend Review & UAT`), V MADHUSUDHAN (`QA, Effort & Risk Analysis`), and YUVAN HARSHAJ (`Core Full-Stack & SCM`), while Git authorship metrics stay strictly factual in SCM logs.
+   - Formal college review dates and viva evaluation sign-off dates in Schedule Table 5.2 and Fig 5.2 remain marked `TO BE CONFIRMED BY TEAM`.
 
 3. **Lines of Code (KLOC) Counting Scope**:
    - Measured cleanly after freezing all `.js`, `.mjs`, `.jsx`, `.css`, `.html` code files (including `ProjectManagement.jsx` and all 34 automated tests).
    - Explicitly excluded: `node_modules/`, `dist/`, `build/`, `backups/`, `bin/`, `.git/`, `.vercel/`, `package-lock.json`, and documentation/binary files under `docs/`.
-   - Result: **9521 executable code lines (9.521 KLOC)** across **66 files**.
+   - Result: **9515 executable code lines (9.515 KLOC)** across **66 files**.
 
 4. **Bugs Uncovered & Fixed During Test Expansion**:
    - **Concurrent Double-Booking TOCTOU (`ST-03` failure before fix)**: `Booking.findOne` + `Booking.create` allowed 5 parallel overlapping requests to all succeed (5 !== 1). Fixed using an atomic `Slot.findOneAndUpdate` mutex lock (`lockExpiresAt`) plus a partial unique MongoDB index in `Booking.js`.

@@ -30,8 +30,8 @@ npm run dev
 - **UI Route**: `/project-management` displays 11 read-only tabs driven strictly by [`docs/sepm/sepm-data.json`](docs/sepm/sepm-data.json):
   Overview | Process Model | Increments | Requirements & Traceability | WBS | Schedule & Gantt | Effort | Risks | Configuration Management | QA & Tools | Testing.
 - **Process Model**: Incremental Process Model across 4 tagged commits (`inc-1-backend-api`, `inc-2-react-ui`, `inc-3-hardening-deploy`, `inc-4-sepm-platform`).
-- **Measured Code Size**: 9521 LOC (9.521 KLOC) across 66 source files (excluding `node_modules`, build artifacts, lockfiles, backups, and docs).
-- **Basic COCOMO (Organic)**: Effort = 25.58 Person-Months, Duration = 8.57 Months, Average Staffing = 2.98 Persons.
+- **Measured Code Size**: 9515 LOC (9.515 KLOC) across 66 source files (excluding `node_modules`, build artifacts, lockfiles, backups, and docs).
+- **Basic COCOMO (Organic)**: Effort = 25.56 Person-Months, Duration = 8.57 Months, Average Staffing = 2.98 Persons.
 - **Documentation & Artifacts**:
   - [`docs/sepm/requirements.md`](docs/sepm/requirements.md) — Functional (`FR1`–`FR14`) and Non-Functional (`NFR1`–`NFR7`) requirements mapped to code and test IDs.
   - [`docs/sepm/SCM.md`](docs/sepm/SCM.md) — Branching rules, annotated tags, and contributor logs.
@@ -71,7 +71,7 @@ Current recorded automated status: **34/34 tests PASSED** (`docs/sepm/test-resul
 - **Course**: 24CS51 Software Engineering & Project Management
 - **Guide**: Dr Pavan G P, Associate Professor, Dept. of CSE, EPCET
 - **Team Members**:
-  - SIVANESAN S (`1EP24CS124`) — Responsibility: TO BE CONFIRMED BY TEAM
-  - SHREYAS M (`1EP24CS143`) — Responsibility: TO BE CONFIRMED BY TEAM
-  - V MADHUSUDHAN (`1EP24CS163`) — Responsibility: TO BE CONFIRMED BY TEAM
-  - YUVAN HARSHAJ (`1EP24CS181`) — Authored all 21 Git commits (`yuvanharshaj@gmail.com`) across backend, frontend, tests, and SEPM artifacts
+  - SIVANESAN S (`1EP24CS124`) — *Requirements & Planning*: Requirements Analysis, WBS & Schedule Documentation
+  - SHREYAS M (`1EP24CS143`) — *Frontend Review & UAT*: Frontend UI Review, Diagrams & Test Checklist Verification
+  - V MADHUSUDHAN (`1EP24CS163`) — *QA, Effort & Risk Analysis*: QA Matrix, Risk Analysis, COCOMO & Report Tables
+  - YUVAN HARSHAJ (`1EP24CS181`) — *Core Full-Stack & SCM*: Full-Stack Development, Architecture, Automated Testing & SCM (22 Git commits via `yuvanharshaj@gmail.com`)

@@ -15,6 +15,6 @@
 - **Testing & Local DB**: Node built-in `node:test`, `mongodb-memory-server` `10.1.3`, `puppeteer-core` `24.40.0` (root), Python Playwright (local verification only).
 
 ## 3. Factual Metrics Summary
-- **Source Size**: 9521 Code LOC (9.521 KLOC) across 66 source files.
-- **Basic COCOMO (Organic)**: Effort = 25.58 PM | Duration = 8.57 Months | Staffing = 2.98 Persons.
+- **Source Size**: 9515 Code LOC (9.515 KLOC) across 66 source files.
+- **Basic COCOMO (Organic)**: Effort = 25.56 PM | Duration = 8.57 Months | Staffing = 2.98 Persons.
 - **Automated Test Execution**: 34/34 Passed (12 Unit, 14 Integration, 8 System) + 10 Smoke + 14 Validation tests.
