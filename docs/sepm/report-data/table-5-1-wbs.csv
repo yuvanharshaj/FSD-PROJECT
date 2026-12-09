@@ -1,6 +1,6 @@
 WBS ID,Work Package,Deliverable / Code Artifacts,Increment,Status
 1.1.1,Requirements & Process Selection,"docs/sepm/requirements.md (14 FR, 7 NFR), Table 2.1, Table 3.1, Fig 3.1",Increment 4,COMPLETED
-1.1.2,"Effort, Schedule & Risk Analysis","LOC/KLOC count (9.521 KLOC), Basic COCOMO Tables 5.3/5.4, Gantt Fig 5.2, Risk Register Table 5.5",Increment 4,COMPLETED
+1.1.2,"Effort, Schedule & Risk Analysis","LOC/KLOC count (9.515 KLOC), Basic COCOMO Tables 5.3/5.4, Gantt Fig 5.2, Risk Register Table 5.5",Increment 4,COMPLETED
 1.1.3,Configuration Management & Demo Docs,"docs/sepm/SCM.md, NOTES.md, DEMO.md, Annotated Git Tags inc-1..inc-4, Report CSV/MD Tables",Increment 4,COMPLETED
 1.2.1,Database Modeling & Seeding,"User, ParkingLot, Slot, Booking schemas (ER Fig 1.2), seed.js (130 slots), backup/restore scripts",Increment 1 & 3,COMPLETED
 1.2.2,Auth & Facility Management APIs,"authController, lotController, RBAC middleware, profile/password updates",Increment 1 & 3,COMPLETED

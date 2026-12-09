@@ -35,6 +35,6 @@ npm run dev
    - **Overview** -> Title, Team, Guide (`Dr Pavan G P`), `Table 1.1`, `Fig 1.1` Architecture, `Fig 1.2` ER Schema.
    - **Process Model** -> Incremental selection justification (`Table 2.1`, `Table 3.1`, `Fig 3.1`).
    - **Increments & WBS & Gantt** -> Verified commit timeline (`Fig 4.1`, `Fig 5.1`, `Fig 5.2`, `Table 5.2`).
-   - **Effort** -> Exact measured `9.521 KLOC` per module + live Basic COCOMO (`Organic`: `25.58 PM`, `8.57 mo`, `2.98 persons`) beside actual git duration.
+   - **Effort** -> Exact measured `9.515 KLOC` per module + live Basic COCOMO (`Organic`: `25.56 PM`, `8.57 mo`, `2.98 persons`) beside actual git duration.
    - **Requirements & Traceability** + **Testing** -> Live `34/34 PASSED` test matrix (`UT-xx`, `IT-xx`, `ST-xx`, `AT-xx`).
    - Toggle **Dark Mode** in the top header to confirm full theme support.
