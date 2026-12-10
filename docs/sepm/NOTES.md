@@ -6,7 +6,7 @@
    - No git commits were squashed, rewritten, or back-dated.
 
 2. **Team Authorship & Role Assignment Protocol**:
-   - `git shortlog -s -n -e HEAD` shows all 23 repository commits pushed under `yuvanharshaj <yuvanharshaj@gmail.com>`.
+   - `git shortlog -s -n -e HEAD` shows all 24 repository commits pushed under `yuvanharshaj <yuvanharshaj@gmail.com>`.
    - Per team confirmation (`2026-12-09`), assigned academic SEPM roles are recorded for SIVANESAN S (`Requirements & Planning`), SHREYAS M (`Frontend Review & UAT`), V MADHUSUDHAN (`QA, Effort & Risk Analysis`), and YUVAN HARSHAJ (`Core Full-Stack & SCM`), while Git authorship metrics stay strictly factual in SCM logs.
    - Formal college review dates and viva evaluation sign-off dates in Schedule Table 5.2 and Fig 5.2 remain marked `TO BE CONFIRMED BY TEAM`.
 
